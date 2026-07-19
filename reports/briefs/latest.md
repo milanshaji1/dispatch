@@ -1,16 +1,16 @@
-# NEM Daily Brief - 2026-07-19
+# NEM Daily Brief - 2026-07-20
 
 ## Yesterday at a glance
-July 18 was a mid-winter day with moderate-to-firm prices across the mainland. SA1 was the priciest region, averaging 98.44 $/MWh, followed by VIC1 at 89.73 $/MWh and NSW1 at 85.65 $/MWh, while QLD1 was the cheapest at 58.35 $/MWh. Demand peaked in NSW1 at 9924 MW, consistent with typical winter evening heating load. Cool, mild-to-cold weather prevailed, with SA1 and VIC1 the coldest at daytime highs of 16.1°C and 15.1°C respectively, likely supporting firmer prices there via heating demand and softer wind output.
+Prices across the NEM were moderate on 19 July, with regional averages ranging from 46.92 $/MWh in QLD1 to 68.70 $/MWh in SA1. Demand was highest in NSW1, peaking at 10091.77 MW, consistent with a cool day (NSW1 top of 17.6°C). SA1 posted the day's highest single price at 198.0 $/MWh, well below the $300 spike threshold, while VIC1 stayed mild with a top temperature of only 16.6°C.
 
 ## Notable events
-No $300+ price spikes were recorded anywhere in the NEM on July 18 (0 spike intervals in every region), despite SA1's peak briefly approaching that threshold at 259.93 $/MWh. QLD1 stood out for negative pricing, with 56 five-minute intervals (nearly 4.5 hours) below zero and a minimum of -6.5 $/MWh, pointing to periods of oversupply from solar generation during the milder QLD1 daytime (tmax 21.4°C). Other regions saw no negative pricing.
+No region recorded a genuine price spike (>$300/MWh) yesterday - all five regions logged 0 spike intervals. QLD1 was the standout for negative pricing, with 36 five-minute intervals below zero and a low of -6.5 $/MWh, typical of soft midday demand meeting ample generation. Other regions were quiet, with no negative pricing recorded.
 
 ## Today's spike outlook
-The model flags SA1 as the region with the most spike risk today, at a 0.106 probability, against a forecast top of 15.2°C — cool weather, so the risk here likely reflects thin demand combined with SA1's typically tighter supply margins rather than heat stress. VIC1 and TAS1 carry modest risk at 0.039 and 0.027 respectively. NSW1 and QLD1 are both low-risk today, at 0.008 and 0.002, with forecast highs of 16.7°C and 21°C showing no heat-driven demand pressure.
+The model's day-ahead spike-probability picture for 20 July is led by SA1 at 0.15 (roughly a 1-in-7 chance), against a forecast top temperature of only 15.2°C - so the elevated risk looks driven by generation/wind conditions rather than heat demand. Other regions are low-risk: TAS1 0.03, NSW1 0.02, VIC1 0.01, and QLD1 0.01, with QLD1's forecast top of 22.0°C well within comfortable winter range.
 
 ## Bottom line
-Yesterday was a quiet, spike-free day with firm but unremarkable prices, aside from persistent negative pricing in QLD1 during solar hours. Today's outlook is similarly benign, with SA1 the only region carrying a spike probability above 10% - worth a watch for battery and peaking operators, but not a red flag for the broader market.
+Yesterday was a calm, spike-free day with QLD1's minor negative pricing the only notable feature; today the model flags SA1 as the one region worth watching, with a moderate ~15% spike probability while the rest of the NEM remains low-risk.
 
 ---
-*20 figures verified against source data. Generated for $0.0980 in 38.68s.*
+*16 figures verified against source data. Generated for $0.0834 in 41.24s.*
