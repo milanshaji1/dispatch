@@ -1,16 +1,16 @@
-# NEM Daily Brief - 2026-07-20
+# NEM Daily Brief - 2026-07-21
 
 ## Yesterday at a glance
-Prices across the NEM were moderate on 19 July, with regional averages ranging from 46.92 $/MWh in QLD1 to 68.70 $/MWh in SA1. Demand was highest in NSW1, peaking at 10091.77 MW, consistent with a cool day (NSW1 top of 17.6°C). SA1 posted the day's highest single price at 198.0 $/MWh, well below the $300 spike threshold, while VIC1 stayed mild with a top temperature of only 16.6°C.
+Wednesday 20 July was an unremarkable winter trading day across the NEM. South Australia had the highest average price at 82.90 $/MWh, while Queensland was cheapest at 62.49 $/MWh. NSW1 carried the largest demand of the five regions, averaging 8411.94 MW and peaking at 10632.36 MW, consistent with cool overnight and daytime temperatures (17.9°C max) driving heating load. No region showed price stress: the highest single dispatch price anywhere was SA1's 138.14 $/MWh, well below spike territory.
 
 ## Notable events
-No region recorded a genuine price spike (>$300/MWh) yesterday - all five regions logged 0 spike intervals. QLD1 was the standout for negative pricing, with 36 five-minute intervals below zero and a low of -6.5 $/MWh, typical of soft midday demand meeting ample generation. Other regions were quiet, with no negative pricing recorded.
+It was a quiet day market-wide. There were zero spike intervals (price above $300/MWh) in every region — NSW1 0, QLD1 0, SA1 0, TAS1 0, VIC1 0 — and no negative-price intervals were recorded anywhere either (e.g. VIC1 0, QLD1 0). Prices stayed within a normal winter band throughout, with QLD1's daily low of 7.30 $/MWh the softest print of the day, nothing indicative of oversupply stress.
 
 ## Today's spike outlook
-The model's day-ahead spike-probability picture for 20 July is led by SA1 at 0.15 (roughly a 1-in-7 chance), against a forecast top temperature of only 15.2°C - so the elevated risk looks driven by generation/wind conditions rather than heat demand. Other regions are low-risk: TAS1 0.03, NSW1 0.02, VIC1 0.01, and QLD1 0.01, with QLD1's forecast top of 22.0°C well within comfortable winter range.
+The model sees very little spike risk for 2026-07-21. South Australia is the standout (relatively speaking) at 0.12 probability, still a low figure, ahead of NSW1 at 0.01 and TAS1 at 0.01. QLD1 and VIC1 are both essentially flat at 0.0 and 0.0 respectively. Forecast maximum temperatures are mild and winter-typical across the grid — SA1 15.6°C, QLD1 21.1°C — so today's slightly elevated SA1 risk looks more like normal supply/demand tightness than a heat- or cold-driven demand surge.
 
 ## Bottom line
-Yesterday was a calm, spike-free day with QLD1's minor negative pricing the only notable feature; today the model flags SA1 as the one region worth watching, with a moderate ~15% spike probability while the rest of the NEM remains low-risk.
+Yesterday was clean across the board — no spikes, no negative prices, normal demand — and today's outlook is similarly benign, with only South Australia carrying a modest, non-alarming spike probability. No unusual action expected for retailers or battery operators today.
 
 ---
-*16 figures verified against source data. Generated for $0.0834 in 41.24s.*
+*21 figures verified against source data. Generated for $0.0544 in 37.11s.*
