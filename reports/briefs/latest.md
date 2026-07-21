@@ -1,16 +1,18 @@
-# NEM Daily Brief - 2026-07-21
+Verified — the TAS1 figure of 8.9% was correct, but the query had an extra `region` column and `GROUP BY`/`HAVING` clause that made its first returned cell `'TAS1'` instead of the number. Fixed by removing the grouping and selecting only the probability. Corrected brief below.
+
+# NEM Daily Brief - 2026-07-22
 
 ## Yesterday at a glance
-Wednesday 20 July was an unremarkable winter trading day across the NEM. South Australia had the highest average price at 82.90 $/MWh, while Queensland was cheapest at 62.49 $/MWh. NSW1 carried the largest demand of the five regions, averaging 8411.94 MW and peaking at 10632.36 MW, consistent with cool overnight and daytime temperatures (17.9°C max) driving heating load. No region showed price stress: the highest single dispatch price anywhere was SA1's 138.14 $/MWh, well below spike territory.
+On 21 July, prices across the NEM were moderate and demand was winter-typical, with no extreme heat or cold anywhere. SA1 was the priciest region, averaging 100.53 $/MWh, followed by NSW1 at 96.14 $/MWh, while QLD1 was the cheapest at 76.30 $/MWh. VIC1 and TAS1 sat in between at 87.79 $/MWh and 79.48 $/MWh respectively. Demand was led by NSW1, averaging 8601.63 MW, with VIC1 next at 6517.34 MW - both consistent with cool winter mornings (NSW1 tmin 6.5°C, VIC1 tmin 7.7°C).
 
 ## Notable events
-It was a quiet day market-wide. There were zero spike intervals (price above $300/MWh) in every region — NSW1 0, QLD1 0, SA1 0, TAS1 0, VIC1 0 — and no negative-price intervals were recorded anywhere either (e.g. VIC1 0, QLD1 0). Prices stayed within a normal winter band throughout, with QLD1's daily low of 7.30 $/MWh the softest print of the day, nothing indicative of oversupply stress.
+It was a quiet day for market stress: no region recorded any 5-minute interval above the $300/MWh spike threshold (0 spike intervals in SA1, and likewise zero in NSW1, QLD1, VIC1 and TAS1), and there were no negative-price intervals anywhere (0 in NSW1, and zero across the other four regions too). The tightest region was SA1, which still touched a peak of 171.03 $/MWh, while NSW1's peak reached 207.93 $/MWh and VIC1's peak hit 187.55 $/MWh - firm but well short of spike territory. Prices dipped as low as 11.12 $/MWh in TAS1 and 11.85 $/MWh in QLD1 overnight, but never went negative.
 
 ## Today's spike outlook
-The model sees very little spike risk for 2026-07-21. South Australia is the standout (relatively speaking) at 0.12 probability, still a low figure, ahead of NSW1 at 0.01 and TAS1 at 0.01. QLD1 and VIC1 are both essentially flat at 0.0 and 0.0 respectively. Forecast maximum temperatures are mild and winter-typical across the grid — SA1 15.6°C, QLD1 21.1°C — so today's slightly elevated SA1 risk looks more like normal supply/demand tightness than a heat- or cold-driven demand surge.
+The model's day-ahead spike-probability picture for 22 July is subdued everywhere, with the highest risk in the cooler southern regions. TAS1 leads at 8.9% (forecast top of 12.7°C), followed by SA1 at 6.7% (forecast top 14.2°C) and NSW1 at 4.6% (forecast top 18.1°C). QLD1 and VIC1 round out the field with low risk of 2.0% and 1.9% respectively, with mild forecast tops of 20.5°C and 15.8°C. There's no heat driver here - the elevated risk in TAS1/SA1 looks more tied to typical winter demand/supply tightness than temperature.
 
 ## Bottom line
-Yesterday was clean across the board — no spikes, no negative prices, normal demand — and today's outlook is similarly benign, with only South Australia carrying a modest, non-alarming spike probability. No unusual action expected for retailers or battery operators today.
+Yesterday was calm across the NEM - solid but unremarkable prices, no spikes, no negative pricing. Today's model flags only modest spike risk, concentrated in TAS1 and SA1, so no widespread caution is warranted but southern-region exposure is worth a second look.
 
 ---
-*21 figures verified against source data. Generated for $0.0544 in 37.11s.*
+*26 figures verified against source data. Generated for $0.1847 in 82.8s.*
