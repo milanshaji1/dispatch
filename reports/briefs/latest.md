@@ -1,16 +1,16 @@
-# NEM Daily Brief - 2026-07-23
+# NEM Daily Brief - 2026-07-24
 
 ## Yesterday at a glance
-On 22 July, mainland prices held in a moderate winter-demand band: NSW1 averaged 78.74 $/MWh and QLD1 73.23 $/MWh, both firmer than SA1 at 69.18 $/MWh, while VIC1 (43.24 $/MWh) and TAS1 (42.28 $/MWh) were noticeably softer. NSW1 carried the heaviest demand, averaging 8502.16 MW and peaking at 10535.73 MW, consistent with a cool day (tmax 18.5°C). No region saw a $300/MWh spike interval anywhere in the NEM yesterday (0 spike intervals in total).
+Prices across the NEM were mild on 23 July, with a mainland average of 52.25 $/MWh and average demand of 4764.28 MW across regions. NSW1 and QLD1 were the firmest markets, averaging 60.41 $/MWh and 60.04 $/MWh respectively, on solid demand of 8485.69 MW and 6121.65 MW. TAS1 was the softest region, averaging just 39.20 $/MWh, while VIC1 sat at 41.52 $/MWh. No price spikes above $300/MWh occurred anywhere in the NEM.
 
 ## Notable events
-The main feature was negative pricing in the southern regions on the back of strong wind/solar and soft demand: VIC1 recorded 35 negative 5-minute intervals (low of -4.65 $/MWh), SA1 had 25 intervals (low of -5.0 $/MWh) despite also touching a firm peak of 138.0 $/MWh, and TAS1 saw a handful (5 intervals, low -9.59 $/MWh). Otherwise the day was quiet - no spikes, no unusual demand outages, just typical winter volatility in price troughs.
+It was a quiet day for spikes - zero 5-minute intervals above $300/MWh in any region (0 total). Negative pricing, however, was widespread in the southern states: SA1 recorded 20 negative intervals (min price -3.91 $/MWh) and VIC1 had 16 negative intervals (min -1.15 $/MWh), consistent with mild demand and strong renewable output overnight. TAS1 also saw a handful of negative intervals (4), while NSW1 and QLD1 each had just one. SA1 posted the day's highest single price at 107.78 $/MWh, still well short of spike territory.
 
 ## Today's spike outlook
-The model's day-ahead spike-probability readings for 23 July are low across the board, with SA1 the standout at 5.1% and TAS1 next at 3.7%, both consistent with cool forecast maximums (12.4°C and 8.4°C respectively) that point to tight-supply/low-wind risk rather than heat. VIC1 sits at 0.5%, NSW1 at 0.3% and QLD1 at 0.2% - both mild (NSW1 17.2°C, QLD1 21.8°C) with no obvious stress driver.
+The model's spike-risk view for 24 July is low everywhere but stands out in Tasmania: TAS1 7.5%, SA1 0.9%, VIC1 0.3%, NSW1 0.2%, and QLD1 0.1%. Forecast maximum temperatures are cool and unremarkable across the board - TAS1 9.7°C, SA1 12.5°C, VIC1 12.5°C, NSW1 15.3°C, and QLD1 20.6°C - so today's slightly elevated TAS1 risk looks driven by tight supply/demand balance rather than heat.
 
 ## Bottom line
-A quiet, low-volatility day is expected again: spike risk is negligible everywhere, with SA1 and TAS1 carrying the (still small) upside risk from cooler, likely low-wind conditions rather than heat-driven demand.
+Another benign winter day is shaping up - no spikes are expected, though Tasmania carries a modest ~7-8% risk worth watching for battery and hedging desks; the rest of the NEM remains firmly low-risk.
 
 ---
-*25 figures verified against source data. Generated for $0.1240 in 60.82s.*
+*25 figures verified against source data. Generated for $0.1031 in 63.41s.*
