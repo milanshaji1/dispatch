@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-08-10
+# NEM Daily Brief - 2026-08-11
 
 ## Yesterday at a glance
-Wednesday 9 August was a mild, low-stress day across the NEM. NSW1 was the priciest region, averaging 83.58 $/MWh on top demand of 8833.71 MW average (11095.22 MW peak). The southern regions were much cheaper and volatile in the other direction: VIC1 averaged just 33.18 $/MWh and SA1 35.66 $/MWh, despite both touching triple-digit peaks intraday. No region recorded a price spike above $300/MWh all day.
+Prices on 10 August were moderate across the mainland, with NSW1 the highest-priced region at an average of 75.78 $/MWh, followed by QLD1 at 68.74 $/MWh and VIC1 at 67.72 $/MWh. SA1 was the standout on the low side, averaging just 36.85 $/MWh due to extended negative pricing. Demand was highest in NSW1 at an average of 8926.58 MW, with VIC1 close behind at 6632.05 MW. No region recorded a $300+ price spike during the day.
 
 ## Notable events
-No $300+ spikes occurred anywhere in the NEM yesterday. The main story was sustained negative pricing in the south, consistent with a mild day and strong rooftop/wind output pushing minimum demand low: SA1 spent 34.0% of the day in negative territory (98 of 288 intervals, low of -7.01 $/MWh), VIC1 28.8% (low -6.6 $/MWh), and TAS1 12.2 % (low -6.96 $/MWh). QLD1 saw only a token dip, negative for 0.3% of intervals, and NSW1 stayed positive all day. Otherwise it was a quiet, unremarkable trading day.
+No 5-minute interval breached the $300/MWh spike threshold anywhere on the NEM yesterday (0 spike intervals nationally). Negative pricing was the main story: SA1 spent 108 of its 288 five-minute intervals (about 9 hours) in negative territory, with prices dipping as low as -101.02 $/MWh, consistent with strong renewable output outpacing demand. QLD1 also saw 15 negative intervals (minimum -6.5 $/MWh) and VIC1 had 2 negative intervals. Separately, TAS1 posted the day's highest single price at 146.55 $/MWh despite a modest daily average of 66.20 $/MWh, pointing to a brief tight-supply period rather than sustained stress.
 
 ## Today's spike outlook
-The model's day-ahead spike-risk probabilities for 2026-08-10 are low across the board, matching a cool forecast: TAS1 3.7%, NSW1 3.0% (forecast top 15.3°C), SA1 2.7% (forecast top 14.1°C), VIC1 1.7% (forecast top 13.4°C), and QLD1 lowest at 0.5% despite a milder 20.9°C top. Winter demand and mild temperatures across the southern states keep spike risk subdued today, with TAS1 and NSW1 fractionally elevated but still well under 5%.
+The model's spike-risk (probability of any interval exceeding $300/MWh) for 11 August is low across the board: TAS1 2.9%, SA1 2.3%, NSW1 1.3%, QLD1 1.0%, and VIC1 0.5%. Forecast maximum temperatures are mild winter readings — NSW1 18.7°C, QLD1 20.8°C, SA1 14.4°C and TAS1 13.5°C — with no heat-driven demand stress expected; TAS1 and SA1's slightly elevated risk likely reflects wind-variability exposure rather than temperature.
 
 ## Bottom line
-It's a low-risk day: no spikes are expected anywhere, and yesterday's story of soft prices with frequent negative pricing in SA1, VIC1 and TAS1 is likely to persist given the mild weather outlook. NSW1 remains the tightest region on demand but still shows only modest spike risk.
+Yesterday was a quiet, negative-price-dominated day led by SA1 and QLD1, with no spikes anywhere; today's outlook stays benign, with only TAS1 and SA1 carrying a modest (2-3%) spike risk and no other region flagged for concern.
 
 
 ---
-*21 figures verified against source data. Generated for $0.0971 in 45.19s.*
+*23 figures verified against source data. Generated for $0.1022 in 48.68s.*
