@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-08-15
+# NEM Daily Brief - 2026-08-16
 
 ## Yesterday at a glance
-Wednesday 14 August was a mild, unremarkable day for demand and prices across most of the NEM. Average prices ranged from 64.53 $/MWh in QLD1 to 154.76 $/MWh in SA1, with SA1 standing out as the priciest region on the day. Demand was steady, peaking at 10294.04 MW in NSW1, the largest load region, while SA1's average demand was comparatively light at 1469.71 MW. Maximum temperatures were cool nationwide, from 13.0°C in TAS1 to 21.4°C in QLD1, consistent with winter conditions and the absence of heat-driven demand stress.
+Prices on 15 August were moderate across the NEM, with SA1 the highest-priced region at an average of 102.80 $/MWh and QLD1 the cheapest at 56.50 $/MWh. NSW1 carried the largest load, averaging 8325.44 MW and peaking at 10008.41 MW. No region recorded a $300+ price spike, and demand elsewhere was unremarkable for mid-August (VIC1 averaged 5657.42 MW, TAS1 1098.18 MW).
 
 ## Notable events
-SA1 recorded two price spikes above $300/MWh, both hitting 315.66 $/MWh — once at 15:20 and again at 16:55, in the afternoon/evening ramp when wind output typically tapers — a classic SA1 pattern. QLD1 saw an extended run of negative prices, 81 five-minute intervals (roughly 6.75 hours) from 08:55 through to 15:40, bottoming out at -9.07 $/MWh — typical midday rooftop-solar oversupply. NSW1 also had a brief single negative interval touching -2.0 $/MWh. VIC1 and TAS1 were quiet, with no spikes or negative pricing.
+SA1 saw the day's highest single price, 264.08 $/MWh at 08:55, part of a brief morning peak (also 199.47 $/MWh at 07:40) but it stayed under the $300 spike threshold, consistent with zero recorded spike intervals for the day (0 across all regions). QLD1 had a stretch of negative pricing, with 43 five-minute intervals (roughly 3.5 hours) below zero, averaging -3.45 $/MWh and bottoming at -4.97 $/MWh — typical of midday solar oversupply on a mild 21.2°C day. Otherwise the day was quiet, with no negative pricing recorded outside QLD1.
 
 ## Today's spike outlook
-The model's day-ahead spike-probability picture for 2026-08-15 puts SA1 clearly at the top of the risk list at 9.7%, consistent with its recent spike history and a forecast top temperature of only 15.8°C (spikes here are more about wind droughts than heat). TAS1 is next at 5.5%, with NSW1, QLD1 and VIC1 all low, at 2.0%, 1.1% and 1.5% respectively. Forecast maximums stay mild across the board, from 13.4°C in VIC1/TAS1 to 21.1°C in QLD1, so today's risk is being driven by supply-side factors (wind, generator availability) rather than demand from heat.
+The model flags SA1 as the region with the most (still modest) spike risk today, at 6.5% probability of a $300+ interval, against a forecast top of 16.4°C — cool weather, so the risk is more likely tied to wind variability than heat demand. TAS1 is next at 2.4%. NSW1, QLD1 and VIC1 are all forecast at or below 0.6% despite QLD1's warmer 21.1°C forecast, indicating comfortable supply margins statewide.
 
 ## Bottom line
-A calm, winter-pattern day yesterday with SA1's two afternoon spikes and QLD1's long negative-price stretch the only points of interest; today the model flags SA1 as the one region worth watching for spike risk, while the rest of the NEM looks low-risk and weather-benign.
+A low-risk day is expected NEM-wide; SA1 is the only region worth watching, with a mid-single-digit chance of a price spike, while the rest of the market looks set for another quiet, low-volatility session.
 
 
 ---
-*22 figures verified against source data. Generated for $0.1098 in 55.88s.*
+*18 figures verified against source data. Generated for $0.0925 in 44.25s.*
