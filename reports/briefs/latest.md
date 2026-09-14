@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-09-14
+# NEM Daily Brief - 2026-09-15
 
 ## Yesterday at a glance
-Wednesday (2026-09-13) was a mild, low-price day across the mainland. NSW1 had the highest average price at 42.16 $/MWh, followed by QLD1 at 37.39 $/MWh, while the southern regions were much softer — SA1 averaged just 10.53 $/MWh, TAS1 8.14 $/MWh and VIC1 only 5.0 $/MWh. Demand was led by NSW1, averaging 6256.47 MW and peaking at 8527.96 MW, with QLD1 (5124.58 MW avg) and VIC1 (4327.74 MW avg) next.
+On 14 September, the NEM-wide average price across the five regions was 47.27 $/MWh on combined average demand of roughly 19640 MW. SA1 was the priciest region on average at 55.93 $/MWh, while QLD1 was cheapest at 39.13 $/MWh. Demand was unremarkable everywhere, with NSW1 the largest system at a peak of 8800.75 MW. No region recorded a $300+/MWh price spike interval.
 
 ## Notable events
-No price spikes above $300/MWh were recorded anywhere in the NEM yesterday (0 spike intervals total). The story was instead persistent negative pricing in the southern grid: SA1 spent 209 of its 288 five-minute intervals in negative territory, VIC1 192 and TAS1 186 — more than two-thirds of the day in each case, consistent with strong renewable output outrunning demand. NSW1 (84 intervals) and QLD1 (110 intervals) saw negative prices too, but far less often. SA1 also touched the day's highest single price at 80.44 $/MWh despite its low average, and NSW1's peak was 88.88 $/MWh — both well short of spike thresholds. Overall a quiet, oversupplied day rather than a stressed one.
+It was a mild day for volatility rather than a quiet one. TAS1 swung the hardest: a peak of 213.06 $/MWh at 23:15 fell well short of the $300 spike threshold, but the region also printed a trough of -58.91 $/MWh in the early afternoon (14:45), one of only 2 negative intervals for the day - likely a brief oversupply/low-demand window rather than a sustained trend. QLD1 saw the most negative pricing of any region, with 30 five-minute intervals below zero, stretching from about 07:55 to 16:15, consistent with strong rooftop solar output over the middle of the day. NSW1 also logged 12 negative intervals, while SA1 and VIC1 had none. Both SA1 (156.11 $/MWh) and VIC1 (156.66 $/MWh) touched elevated but sub-spike peaks. Overall: no genuine spikes, but a solar-driven midday price dip in the northern states and an isolated negative print in Tasmania.
 
 ## Today's spike outlook
-The model flags the two smaller southern regions as the ones to watch: TAS1 at a 10.3% spike probability and SA1 at 9.7%, both mild-weather days (forecast tmax 19.3°C and 16.2°C respectively), so the risk here looks tied to wind/renewable variability rather than heat demand. The other three regions are low-risk: VIC1 1.0% (tmax 17.8°C), QLD1 0.9% (tmax 22.1°C) and NSW1 0.9% despite the warmest forecast of 25.8°C — not hot enough to drive material demand-side risk.
+The model's day-ahead spike-risk signal is highest in TAS1 at 0.054 (forecast top of ~11.6°C - a cool day, so this is more a low-demand/thin-liquidity risk than a heat-driven one), followed by NSW1 at 0.038 and QLD1 at 0.034, with forecast tops near 22.4°C and 23.4°C respectively - mild, so no strong heat signal there either. SA1 sits at 0.026 and VIC1 is lowest at 0.007, both under forecast tops of roughly 15°C. None of today's readings suggest material spike risk.
 
 ## Bottom line
-Expect another benign day for NSW1, QLD1 and VIC1, with the main watch-points being TAS1 and SA1, where spike probabilities are modestly elevated (~10%) even though temperatures stay mild — a sign the risk is coming from supply-side volatility rather than heat-driven demand.
+Yesterday was volatile at the margins (a sharp TAS1 negative print, solar-driven negative pricing in QLD1/NSW1) but free of genuine $300+ spikes, and today's model outlook keeps spike probabilities low across all regions, with TAS1 the one to watch on the margin.
 
 
 ---
-*27 figures verified against source data. Generated for $0.2011 in 71.33s.*
+*20 figures verified against source data. Generated for $0.1544 in 51.6s.*
