@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-09-29
+# NEM Daily Brief - 2026-09-30
 
 ## Yesterday at a glance
-On 2026-09-28 the NEM averaged 51.66 $/MWh across regions, with demand ranging widely by region — NSW1 led at a daily average of 7402.43 MW (peak 9232.02 MW), while SA1 and TAS1 sat well under 1,100 MW average demand. Prices were firm and stable in the mainland east-coast states (NSW1 averaged 73.23 $/MWh, QLD1 68.5 $/MWh), but South Australia and Tasmania saw much softer and more volatile pricing, averaging 37.55 $/MWh and 41.67 $/MWh respectively. Mild spring weather prevailed nationally, with QLD1 the warmest at 24.8°C and TAS1 the coolest at 15.2°C.
+On 2026-09-29, prices were firm in the northern mainland states and soft-to-negative in the south. NSW1 averaged 64.22 $/MWh and QLD1 63.93 $/MWh, both with solid demand (NSW1 peak 8973.43 MW, QLD1 peak 7424.74 MW). By contrast VIC1 averaged a negative -7.6 $/MWh and SA1 was barely above zero at 0.48 $/MWh, consistent with mild spring weather (SA1/VIC1 average max temp 27.2°C) keeping demand low against ample renewable output. TAS1 also traded weak on average at 2.31 $/MWh.
 
 ## Notable events
-South Australia was the standout: prices spiked to 358.57 $/MWh in 2 five-minute intervals, then swung negative as low as -57.9 $/MWh, with 73 of its 288 intervals settling below zero — a classic signature of high wind/solar output outrunning modest demand. Tasmania and Victoria also printed sub-zero prices in a large share of intervals (31 and 35 respectively), touching lows of -21.78 $/MWh and -20.57 $/MWh. NSW1 and QLD1 were quiet by comparison — no spikes and no negative intervals in either region, with QLD1's highest print only reaching 102.55 $/MWh.
+No price spikes above $300/MWh occurred anywhere in the NEM yesterday - spike interval counts were 0 across all five regions. Negative pricing, however, was widespread in the south: SA1 spent 54.5% of the day in negative territory (min -44.39 $/MWh), VIC1 54.2% (min -45.0 $/MWh), and TAS1 48.6% (min -47.22 $/MWh). NSW1 saw a brief negative patch too, 2.8% of intervals (min -10.5 $/MWh), while QLD1 had none. This pattern points to a mild, likely windy/solar-rich day in the south pushing wholesale prices below zero for extended stretches, with no stress events on the demand side anywhere.
 
 ## Today's spike outlook
-The most recent model run (generated 2026-09-29 00:57:38) covers the next trading day, 2026-09-30, and shows spike risk concentrated in the south: SA1 at 3.36% and TAS1 at 2.66%, consistent with yesterday's pattern of thin demand and renewable-driven volatility in those regions. QLD1, VIC1 and NSW1 are all low risk, at 0.4%, 0.17% and 0.16%. Forecast temperatures are mild everywhere (SA1 warmest at 22.9°C), so this risk is being driven by supply-demand imbalance rather than heat.
+The model's latest day-ahead run (generated 2026-09-30) targets 2026-10-01 rather than today, so it should be read as an early look at tomorrow's risk rather than today's: TAS1 3.4%, SA1 2.2%, NSW1 0.9%, QLD1 0.7%, and VIC1 the lowest at 0.4%. Forecast maximum temperatures back this low-risk read where available: SA1 19.4°C and VIC1 21.7°C - mild spring conditions with no heat-driven demand pressure expected. No forecast is yet posted specifically for today, 2026-09-30, in the warehouse.
 
 ## Bottom line
-Yesterday was calm on the east coast but choppy in SA1/TAS1/VIC1 with negative prices and one SA1 spike; the latest model run flags SA1 and TAS1 as the regions to watch for renewed volatility, while NSW1 and QLD1 look set for another quiet, low-risk day.
+Yesterday was quiet on the risk front - no spikes anywhere and heavy negative pricing across SA1, VIC1 and TAS1 from oversupplied, mild conditions - and the model's outlook for the next 24 hours points to a similarly low-risk stretch, with TAS1 the highest at just under 3.5% spike probability. No action triggers today; watch the south for continued negative-price windows around midday.
 
 
 ---
-*25 figures verified against source data. Generated for $0.1781 in 72.55s.*
+*25 figures verified against source data. Generated for $0.1245 in 51.85s.*
