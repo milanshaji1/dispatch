@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-09-30
+# NEM Daily Brief - 2026-10-01
 
 ## Yesterday at a glance
-On 2026-09-29, prices were firm in the northern mainland states and soft-to-negative in the south. NSW1 averaged 64.22 $/MWh and QLD1 63.93 $/MWh, both with solid demand (NSW1 peak 8973.43 MW, QLD1 peak 7424.74 MW). By contrast VIC1 averaged a negative -7.6 $/MWh and SA1 was barely above zero at 0.48 $/MWh, consistent with mild spring weather (SA1/VIC1 average max temp 27.2°C) keeping demand low against ample renewable output. TAS1 also traded weak on average at 2.31 $/MWh.
+On 2026-09-30, average prices across the NEM were moderate, with the five-region mean at 54.28 $/MWh. SA1 was the most expensive region, averaging 80.56 $/MWh with a daily peak of 142.67 $/MWh, while VIC1 was the cheapest on average at 40.85 $/MWh. Demand was led by NSW1, which averaged 6565.93 MW and peaked at 8741.04 MW. Mild temperatures prevailed, with regional maxima ranging from 22.4°C in QLD1 to 25.9°C in SA1 - nothing extreme enough to stress the grid.
 
 ## Notable events
-No price spikes above $300/MWh occurred anywhere in the NEM yesterday - spike interval counts were 0 across all five regions. Negative pricing, however, was widespread in the south: SA1 spent 54.5% of the day in negative territory (min -44.39 $/MWh), VIC1 54.2% (min -45.0 $/MWh), and TAS1 48.6% (min -47.22 $/MWh). NSW1 saw a brief negative patch too, 2.8% of intervals (min -10.5 $/MWh), while QLD1 had none. This pattern points to a mild, likely windy/solar-rich day in the south pushing wholesale prices below zero for extended stretches, with no stress events on the demand side anywhere.
+No region recorded a price spike above $300/MWh (0 spike intervals in NSW1, and zero across the other four regions too), so it was a quiet day on the upside. The more interesting story was negative pricing: QLD1 logged 59 negative intervals (nearly 5 hours of the trading day), bottoming out at -245.64 $/MWh at 13:15, consistent with midday solar oversupply pushing prices below zero. NSW1 also saw 7 negative intervals, while VIC1 and TAS1 had a handful (2 and 1 respectively). SA1 had no negative intervals and instead sat at a firm, elevated price band all day, including hitting its 142.67 $/MWh high twice - once in the early morning and once late at night - suggesting tight local supply rather than a demand-driven spike.
 
 ## Today's spike outlook
-The model's latest day-ahead run (generated 2026-09-30) targets 2026-10-01 rather than today, so it should be read as an early look at tomorrow's risk rather than today's: TAS1 3.4%, SA1 2.2%, NSW1 0.9%, QLD1 0.7%, and VIC1 the lowest at 0.4%. Forecast maximum temperatures back this low-risk read where available: SA1 19.4°C and VIC1 21.7°C - mild spring conditions with no heat-driven demand pressure expected. No forecast is yet posted specifically for today, 2026-09-30, in the warehouse.
+The warehouse's latest model run does not yet contain a forecast for 2026-10-01; the most recent spike-probability output on file targets 2026-10-02. For reference, that outlook shows low risk across the board: NSW1 8.5%, QLD1 7.2%, TAS1 2%, SA1 1.6%, and VIC1 1.3%. Forecast weather for 2026-10-01 shows a warm-up in NSW1 to 29.2°C, while other regions stay mild (19.0°C in SA1, 20.2°C in TAS1), which fits with NSW1 and QLD1 carrying the (still modest) higher spike risk in the latest model output.
 
 ## Bottom line
-Yesterday was quiet on the risk front - no spikes anywhere and heavy negative pricing across SA1, VIC1 and TAS1 from oversupplied, mild conditions - and the model's outlook for the next 24 hours points to a similarly low-risk stretch, with TAS1 the highest at just under 3.5% spike probability. No action triggers today; watch the south for continued negative-price windows around midday.
+Spring conditions kept yesterday calm with no spikes anywhere, though QLD1's deep negative pricing is a reminder that midday solar oversupply remains the dominant risk this season; today's available risk signal (dated for tomorrow) points to continued low spike probability everywhere, led modestly by NSW1 and QLD1.
 
 
 ---
-*25 figures verified against source data. Generated for $0.1245 in 51.85s.*
+*24 figures verified against source data. Generated for $0.1146 in 38.72s.*
