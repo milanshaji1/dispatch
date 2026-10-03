@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-10-03
+# NEM Daily Brief - 2026-10-04
 
 ## Yesterday at a glance
-Trading on 2026-10-02 was calm across the mainland NEM. NSW1 carried the highest average price at 97.97 $/MWh on the back of the region's own demand, which averaged 7268.97 MW and peaked at 8906.29 MW. QLD1 was the cheapest region on average at 53.26 $/MWh, while SA1 and TAS1 sat mid-range at 80.88 and 81.05 $/MWh respectively. Mild spring weather (tmax 23.9°C in NSW1, 24.3°C in QLD1) kept demand and prices well behaved across all five regions.
+Yesterday (3 Oct) was a mild, low-stress day across the NEM. NSW1 was the firmest region, averaging 96.04 $/MWh with demand averaging 6963.93 MW, well above the other regions. The southern states were much softer: VIC1 averaged just 22.62 $/MWh and SA1 24.75 $/MWh, reflecting plenty of renewable supply relative to demand. Temperatures were unremarkable everywhere, with maxima ranging from 15.2°C in Tasmania to 25.2°C in Queensland.
 
 ## Notable events
-No region recorded a single 5-minute price spike above $300/MWh yesterday - spike interval counts were 0 in every region, out of 288 intervals each. The standout story was QLD1, where prices went negative for 102 of the day's 288 intervals - over a third of the trading day - with the lowest print at -12.6 $/MWh, consistent with soft demand (average 5394.49 MW) against strong daytime generation. No other region saw negative pricing. SA1 posted the day's highest single price at 147.7 $/MWh, still well short of spike territory.
+No region recorded a genuine price spike (5-minute price above $300/MWh) on 3 October - spike interval counts were zero across the board, including 0 in NSW1 and 0 in SA1. The story was instead on the downside: negative pricing was widespread in the southern/central regions, led by SA1 with 124 negative intervals (a trough of -100.0 $/MWh), QLD1 with 96 negative intervals (low of -12.6 $/MWh), VIC1 with 76 negative intervals (low of -44.84 $/MWh) and TAS1 with 32 negative intervals (low of -46.74 $/MWh). NSW1 was the only region to avoid negative prices entirely. This pattern is consistent with ample midday renewable output pushing prices down in the lower-demand southern states while NSW1's higher demand kept it in positive territory.
 
 ## Today's spike outlook
-The model's latest run (generated 2026-10-03 00:17:38.846638) is the most recent forecast in the warehouse and targets the 2026-10-04 trading day rather than today; no forecast row yet exists for 2026-10-03 itself, so we present it here as the best available forward view. Risk is concentrated in the southern regions: SA1 leads at 0.114 probability with a forecast top of 16.9°C, and TAS1 follows at 0.094 with 14.1°C expected - neither driven by heat, pointing instead to possible low-wind conditions in these typically wind-exposed regions. QLD1 sits at 0.062, with NSW1 (0.019) and VIC1 (0.012) the least exposed. For today (2026-10-03) itself, forecast maximums are mild and unremarkable - NSW1 22.1°C, QLD1 24.5°C, SA1 18.3°C, TAS1 14.6°C, VIC1 17.3°C - offering no independent reason to expect stress today.
+The model's spike-risk forecasts for 2026-10-04 are low everywhere but highest in the southern regions. SA1 carries the highest risk at 0.053 under a forecast top of 16.2°C, followed by TAS1 at 0.038 (13.8°C forecast). VIC1 and QLD1 are both around 0.01 and 0.01 respectively, with QLD1's forecast top of 25.7°C still well short of typical spike-triggering heat. NSW1 is lowest at 0.003, with a mild 22.9°C forecast. None of these probabilities point to material spike risk - mild temperatures across the NEM are the main reason.
 
 ## Bottom line
-Yesterday was a quiet, spike-free day with QLD1 standing out for extended negative pricing on soft demand. The only meaningful risk signal from the model points to SA1 and TAS1 for the next trading day, likely wind-related rather than heat-driven; today itself looks benign on both price and weather grounds.
+A quiet, spike-free day behind us, with negative pricing in the south pointing to abundant renewable supply rather than any stress. Today's outlook stays low-risk nationwide, with SA1 and TAS1 the only regions worth a second glance, and even there the probabilities remain modest.
 
 
 ---
-*27 figures verified against source data. Generated for $0.2508 in 86.19s.*
+*25 figures verified against source data. Generated for $0.0959 in 36.75s.*
