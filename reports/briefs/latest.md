@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-10-04
+# NEM Daily Brief - 2026-10-05
 
 ## Yesterday at a glance
-Yesterday (3 Oct) was a mild, low-stress day across the NEM. NSW1 was the firmest region, averaging 96.04 $/MWh with demand averaging 6963.93 MW, well above the other regions. The southern states were much softer: VIC1 averaged just 22.62 $/MWh and SA1 24.75 $/MWh, reflecting plenty of renewable supply relative to demand. Temperatures were unremarkable everywhere, with maxima ranging from 15.2°C in Tasmania to 25.2°C in Queensland.
+Wednesday 4 October was a mixed day across the NEM. South Australia stood out as the highest-priced region, with an average price of 120.23 $/MWh, while Queensland was the cheapest at 53.73 $/MWh. NSW carried the heaviest demand of the day, averaging 5882.27 MW and peaking at 7824.42 MW. NSW prices eased from an average of 96.04 $/MWh on 3 October to 74.88 $/MWh on 4 October. Weather was mild-to-warm, with Queensland the hottest region at 26.4°C and Tasmania the coolest at 13.7°C.
 
 ## Notable events
-No region recorded a genuine price spike (5-minute price above $300/MWh) on 3 October - spike interval counts were zero across the board, including 0 in NSW1 and 0 in SA1. The story was instead on the downside: negative pricing was widespread in the southern/central regions, led by SA1 with 124 negative intervals (a trough of -100.0 $/MWh), QLD1 with 96 negative intervals (low of -12.6 $/MWh), VIC1 with 76 negative intervals (low of -44.84 $/MWh) and TAS1 with 32 negative intervals (low of -46.74 $/MWh). NSW1 was the only region to avoid negative prices entirely. This pattern is consistent with ample midday renewable output pushing prices down in the lower-demand southern states while NSW1's higher demand kept it in positive territory.
+South Australia saw two intervals breach the $300/MWh spike threshold, with the five-minute price peaking at 390.2 $/MWh - consistent with a tight period of low wind output rather than heat, since SA's top temperature was only 16.5°C. Queensland recorded no price spikes (0 intervals above $300/MWh), but had an unusually high number of negative-price intervals - 104 of its 288 five-minute periods printed below zero, roughly a third of the day, pointing to strong rooftop/grid-scale solar output depressing midday prices. Victoria (44 intervals) and Tasmania (39 intervals) also recorded meaningful negative pricing, while NSW saw only 2 such intervals. No spikes were recorded outside SA.
 
 ## Today's spike outlook
-The model's spike-risk forecasts for 2026-10-04 are low everywhere but highest in the southern regions. SA1 carries the highest risk at 0.053 under a forecast top of 16.2°C, followed by TAS1 at 0.038 (13.8°C forecast). VIC1 and QLD1 are both around 0.01 and 0.01 respectively, with QLD1's forecast top of 25.7°C still well short of typical spike-triggering heat. NSW1 is lowest at 0.003, with a mild 22.9°C forecast. None of these probabilities point to material spike risk - mild temperatures across the NEM are the main reason.
+The model's spike-risk outlook for 5 October is led by South Australia at 0.4 (40%), well above the other regions, despite only mild forecast heat of 17.2°C - again pointing to supply-side tightness (wind/interconnector conditions) rather than demand-driven heat stress. Queensland is next at 0.13, with a warm forecast top of 28.3°C likely lifting afternoon demand. Tasmania, NSW and Victoria are all low risk, at 0.075, 0.06 and 0.055 respectively, with mild forecast tops of 17.9°C (TAS) and 16.2°C (VIC) consistent with low stress.
 
 ## Bottom line
-A quiet, spike-free day behind us, with negative pricing in the south pointing to abundant renewable supply rather than any stress. Today's outlook stays low-risk nationwide, with SA1 and TAS1 the only regions worth a second glance, and even there the probabilities remain modest.
+South Australia is the one region to watch today, with a 40% modelled spike probability driven by tight supply rather than heat; elsewhere conditions look benign, with Queensland's warm forecast the only other factor worth monitoring for afternoon demand-driven price pressure.
 
 
 ---
-*25 figures verified against source data. Generated for $0.0959 in 36.75s.*
+*24 figures verified against source data. Generated for $0.1613 in 55.22s.*
