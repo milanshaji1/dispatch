@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-10-09
+# NEM Daily Brief - 2026-10-10
 
 ## Yesterday at a glance
-On 2026-10-08, prices were firm in the mainland north and soft-to-negative in the south. NSW1 averaged 115.82 $/MWh and QLD1 averaged 105.35 $/MWh, while SA1 averaged -10.05 $/MWh, VIC1 20.29 $/MWh and TAS1 24.93 $/MWh. The NEM-wide average across the five regions was 51.27 $/MWh on average demand of 3826.38 MW per region. Demand peaked in NSW1 at 8457.5 MW, consistent with it being the largest load region, not a stress event.
+Trading on 2026-10-09 was split sharply between the eastern mainland and the south. NSW1 was the most expensive region, averaging 160.41 $/MWh with a peak of 992.32 $/MWh, on demand averaging 6341.39 MW and peaking at 8264.22 MW. QLD1 also ran firm, averaging 123.77 $/MWh. By contrast, SA1, TAS1 and VIC1 were soft to negative on average, with VIC1 at -8.44 $/MWh and TAS1 at -5.67 $/MWh, consistent with mild temperatures (TAS1 tmax 22.2°C) and ample renewable output depressing the south.
 
 ## Notable events
-The south of the grid saw sustained negative pricing: SA1 spent 12.33 hours in negative territory, bottoming at -294.4 $/MWh at 15:05 - a classic midday renewable-oversupply pattern. VIC1 (11.08 hours negative) and TAS1 (9.92 hours negative) followed the same pattern. TAS1 also logged the day's only price spike, hitting 350.06 $/MWh at 20:15 during the evening ramp, a brief reversal from an otherwise soft day. NSW1 and QLD1 were quiet, with zero spike or negative intervals recorded (0 spikes, 0 negative intervals for NSW1).
+SA1 saw an extreme spike, with the daily maximum hitting 3210.98 $/MWh, alongside a very deep floor of -100 $/MWh — a classic high-volatility SA1 day with 159 negative-price intervals out of 288. QLD1 also printed a sharp spike to 860.05 $/MWh across 7 spike intervals, despite also recording 64 negative intervals — a wide intraday swing. NSW1 had 11 spike intervals and no negative pricing, pointing to a tight evening/peak period rather than oversupply. VIC1 and TAS1 saw no price spikes at all, but both had widespread negative pricing (197 and 166 intervals respectively), consistent with a low-demand, high-renewable day in the south.
 
 ## Today's spike outlook
-The model's latest run (generated 2026-10-09 01:06) targets the next trading day, 2026-10-10, as its most current forward view. Spike-risk is low across the board: SA1 leads at 0.031, QLD1 0.027, NSW1 and TAS1 both 0.021, and VIC1 lowest at 0.004. Forecast maximum temperatures support this benign read: SA1 18.5°C, TAS1 19.1°C and VIC1 20.1°C - mild spring conditions with no heat-driven demand pressure expected.
+The model's latest day-ahead run (generated early 2026-10-10, targeting the 2026-10-11 trading day) shows spike risk concentrated in the warmer regions: QLD1 leads at 4.5% with a forecast top of 30.3°C, followed by TAS1 at 3.9% and SA1 at 3.8%. NSW1 and VIC1 are quiet, at 1.1% and 0.1% respectively, despite VIC1's forecast tmax of 23.7°C. No forecast row exists yet for 2026-10-10 itself in the warehouse, so this next-day view is the freshest guidance available.
 
 ## Bottom line
-Yesterday's story was negative pricing in the south from ample renewable supply, with only a brief TAS1 evening spike breaking the calm; the model sees similarly low spike risk (≤3%) across all regions into the next trading day, with mild weather removing any near-term heat-driven upside.
+NSW1 and QLD1 carried yesterday's price strength and remain the regions with the most spike risk ahead, while SA1's extreme volatility (a $3,211 peak against a -$100 floor) is a reminder that caution is still warranted there even on an otherwise low-probability day. VIC1 and TAS1 look calm on both counts.
 
 
 ---
-*23 figures verified against source data. Generated for $0.1278 in 54.72s.*
+*24 figures verified against source data. Generated for $0.1498 in 55.42s.*
