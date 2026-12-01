@@ -138,3 +138,4 @@
 {"model": "claude-sonnet-5", "n_calls": 5, "input_tokens": 13800, "output_tokens": 4450, "cost_usd": 0.10815, "latency_s": 43.02, "date": "2026-11-28", "n_citations": 28, "n_failed": 0, "verified": true}
 {"model": "claude-sonnet-5", "n_calls": 7, "input_tokens": 26838, "output_tokens": 5845, "cost_usd": 0.16819, "latency_s": 57.1, "date": "2026-11-29", "n_citations": 27, "n_failed": 0, "verified": true}
 {"model": "claude-sonnet-5", "n_calls": 7, "input_tokens": 29222, "output_tokens": 6465, "cost_usd": 0.18464, "latency_s": 59.81, "date": "2026-11-30", "n_citations": 25, "n_failed": 0, "verified": true}
+{"model": "claude-sonnet-5", "n_calls": 8, "input_tokens": 25324, "output_tokens": 4162, "cost_usd": 0.1384, "latency_s": 41.08, "date": "2026-12-01", "n_citations": 26, "n_failed": 0, "verified": true}
