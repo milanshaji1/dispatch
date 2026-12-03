@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-03
+# NEM Daily Brief - 2026-12-04
 
 ## Yesterday at a glance
-On 2 December, SA1 was the most expensive and most volatile region, averaging 101.10 $/MWh against a mild demand base of 1234.25 MW. NSW1 carried the highest average demand of the five regions at 7565.32 MW with a comparatively tame average price of 79.96 $/MWh. QLD1 and TAS1 were the calmest on price, averaging 59.87 and 57.99 $/MWh respectively, even though both saw brief extreme swings intraday.
+NSW1 was the standout on 2026-12-03, with average demand of 8940.25 MW — by far the highest of any region — as the top temperature hit 36.8°C and average price climbed to 169.24 $/MWh. The other mainland regions were milder (SA1 tmax 21.6°C, VIC1 27.8°C, TAS1 24.2°C), but all three still saw sharp price swings in both directions, pointing to a volatile supply mix rather than demand-driven stress. QLD1 was comparatively calm, averaging 105.7 $/MWh with no price spikes.
 
 ## Notable events
-Price spikes above $300/MWh were concentrated in the south: SA1 recorded 32 spike intervals (peaking at 353.00 $/MWh), while VIC1 and TAS1 each had a single spike interval but hit extreme peaks of 599.00 $/MWh and 551.82 $/MWh respectively - consistent with short, sharp local tightness rather than sustained scarcity. Negative pricing was widespread overnight/midday across the market: TAS1 led with 114 negative intervals (trough -30.36 $/MWh), VIC1 had 125 (trough -28.88 $/MWh), and SA1's trough fell to -84.00 $/MWh - a classic signature of strong rooftop solar/renewable output outpacing demand in the middle of the day.
+NSW1 recorded 26 five-minute intervals above $300/MWh, peaking at 590.68 $/MWh during the late-afternoon demand peak (first hit 590.68 $/MWh at 16:20) — a classic heat-driven spike. VIC1 and TAS1, by contrast, spiked overnight: VIC1 reached 849.09 $/MWh around 01:20–02:05, and TAS1 hit 752.07 $/MWh near 02:15 — both well outside the usual demand peak, consistent with a temporary generation or interconnector shortfall rather than heat. SA1 was the most negative-price-heavy region, with 126 intervals below zero and a low of -176.0 $/MWh around midday (12:05–12:50), typical of midday solar oversupply. VIC1 (106 negative intervals) and TAS1 (100) also saw extended negative pricing, while QLD1 had a smaller 10 negative intervals and a mild floor of -6.0 $/MWh.
 
 ## Today's spike outlook
-The model's day-ahead spike-probability picture for 3 December is clearly tilted toward the southern states. VIC1 carries the highest risk at 0.311 under a forecast top of 28.4°C, with TAS1 close behind at 0.248 and SA1 at 0.204 (forecast top 22.4°C). By contrast NSW1 and QLD1 look low-risk at 0.018 and 0.014 despite NSW1 facing the hottest forecast top of 36.9°C - the heat there looks set to lift demand without the supply tightness needed to trigger spikes.
+The model's day-ahead spike probabilities for 2026-12-04 put NSW1 clearly in front at 0.292 (29%), backed by a forecast top of 39.3°C — another hot day that should keep air-conditioning demand elevated. VIC1 (0.152) and TAS1 (0.113) carry moderate risk given yesterday's overnight volatility, even with mild forecast tops of 24.4°C and 17.6°C respectively — a reminder that their spike risk is currently more supply- than weather-driven. QLD1 (0.069) and SA1 (0.036) remain low-risk, consistent with their milder forecast conditions.
 
 ## Bottom line
-Expect another quiet day for NSW1 and QLD1, but VIC1, TAS1 and SA1 carry meaningful spike risk today, continuing yesterday's pattern of southern volatility bookended by midday negative pricing - batteries and flexible load in those regions should stay alert through the evening peak.
+Expect another hot-weather price spike risk in NSW1 this afternoon/evening; VIC1 and TAS1 warrant a watch despite cooler weather, given yesterday's unexplained overnight price surges, while QLD1 and SA1 should stay calm.
 
 
 ---
-*23 figures verified against source data. Generated for $0.1114 in 37.69s.*
+*26 figures verified against source data. Generated for $0.1259 in 51.39s.*
