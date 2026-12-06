@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-05
+# NEM Daily Brief - 2026-12-06
 
 ## Yesterday at a glance
-Wednesday 4 December was a hot, volatile day across the southern states. NSW ran hottest, with a top temperature of 39.4°C and demand peaking at 12999.91 MW, well above its average of 9765.86 MW. Average prices ranged from a mild 41.75 $/MWh in Tasmania to 138.66 $/MWh in South Australia, the latter skewed heavily by a cluster of extreme price events rather than heat (SA's top temperature was only 23.0°C). NSW (82.76 $/MWh) and QLD (65.90 $/MWh) sat in between, with VIC the calmest of the mainland regions at 45.37 $/MWh.
+On 2026-12-05 prices were moderate-to-firm across the mainland, with NSW1 the highest average at 91.05 $/MWh and SA1 the lowest at 26.75 $/MWh. Demand was led by NSW1, averaging 7646.3 MW (peak 10157.96 MW), with QLD1 close behind at 6366.02 MW average and the warmest conditions of any region (32.6°C). No region recorded a price spike above $300/MWh, but negative pricing was common in the southern/renewable-heavy regions, most notably SA1 where 131 of 288 five-minute intervals settled negative.
 
 ## Notable events
-South Australia had the sharpest action of the day: 13 five-minute intervals above $300/MWh, including a run that hit the market price cap of 8000.0 $/MWh — a classic low-wind supply squeeze rather than a demand-driven event, given the mild 23°C top temperature. NSW also spiked, with 9 intervals over $300/MWh and a peak of 590.68 $/MWh, consistent with the heat-driven demand peak noted above. On the downside, NSW also printed the floor price of -999.99 $/MWh at least once. Negative pricing was widespread overnight/off-peak: Tasmania logged 107 negative intervals and Victoria 119, the most of any region, pointing to strong renewable output outside the afternoon peak. QLD and VIC saw no price spikes at all, confirming the volatility was concentrated in SA and NSW.
+It was a quiet day for spikes - 0 intervals exceeded $300/MWh in every region. The more interesting story was negative pricing: SA1 touched a low of -316.18 $/MWh across 131 intervals, VIC1 fell to -44.27 $/MWh over 64 intervals, and TAS1 dipped to -25.69 $/MWh over 60 intervals - consistent with strong midday solar/wind output pushing prices below zero. QLD1 also saw 80 negative intervals despite the day's highest temperatures, while NSW1 was comparatively tight with only 3 negative intervals. Peak prices stayed well under the $300 spike threshold everywhere, topping out at 268.02 $/MWh in VIC1.
 
 ## Today's spike outlook
-The model's latest day-ahead run (targeting the 2026-12-06 trading day, the most recent forecast available) flags SA and VIC as the regions to watch. South Australia carries a 53.2% spike probability alongside a forecast top temperature of 36.5°C, while Victoria sits at 59.7% with a forecast maximum of 31.9°C — both consistent with hot conditions pushing demand and tightening supply margins. Risk is much lower elsewhere: Tasmania 7.3%, Queensland 3.8%, and NSW just 2.5% despite yesterday's heat, as a forecast top of 27.4°C suggests milder conditions ahead.
+The model's most recent run (generated 2026-12-06 02:13:00) has not yet produced a forecast for today (2026-12-06); the latest available outlook targets tomorrow's trading day, 2026-12-07. For that day, SA1 carries the highest spike risk at 15.4%, followed by NSW1 at 12.2% - notable given a forecast top temperature of 34.5°C - and VIC1 at 11.4%. TAS1 sits at 8.7% and QLD1 is lowest at 4.0%, despite a forecast top of 31.0°C - suggesting ample generation headroom there even in the heat.
 
 ## Bottom line
-SA remains the region to watch for extreme price prints after yesterday's cap event, and with VIC and SA both facing elevated heat and spike risk into the coming day, exposed retailers and large loads in those two markets should be positioned defensively; NSW and QLD look comparatively calm after cooling from yesterday's peak.
+Yesterday was benign on price risk - no spikes anywhere, but heavy negative pricing in SA1, VIC1 and TAS1 points to strong renewable output depressing midday values. The model currently flags SA1 and heat-affected NSW1 as the regions to watch for 2026-12-07, with QLD1 the lowest-risk region despite the hottest weather.
 
 
 ---
-*24 figures verified against source data. Generated for $0.0994 in 40.76s.*
+*25 figures verified against source data. Generated for $0.1696 in 60.99s.*
