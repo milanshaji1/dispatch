@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-11
+# NEM Daily Brief - 2026-12-12
 
 ## Yesterday at a glance
-On 2026-12-10 the market-wide average price across the five regions was 61.57 $/MWh. QLD1 was the priciest region, averaging 110.63 $/MWh on a warm day with a top of 32.5°C, while NSW1 averaged 101.61 $/MWh with demand peaking at 9184.19 MW. SA1 had the most volatile day, with an average of only 68.11 $/MWh masking a brief spike to 1001.0 $/MWh. VIC1 and TAS1 were soft, averaging 14.15 and 13.35 $/MWh respectively, pulled down by extended negative-price periods.
+On 11 December, mainland demand and prices diverged sharply between the eastern states and the south. NSW1 (132.27 $/MWh avg) and QLD1 (135.49 $/MWh avg) ran firm on solid demand, with QLD1 peaking at 9909 MW and NSW1 at 10223 MW, consistent with a warm day (QLD1 tmax 31.8°C). VIC1 and TAS1 were much softer, averaging just 42.62 and 47.62 $/MWh respectively, while SA1 sat in between at 105.66 $/MWh but with far more volatility.
 
 ## Notable events
-SA1 recorded 5 spike intervals (price above $300/MWh), with three consecutive 5-minute periods pinned at the 1001.0 $/MWh cap between 07:00 and 07:15, before easing to 762.41 and 300.01 $/MWh - a classic morning supply-tightness event. No other region spiked. Negative pricing was widespread overnight/midday: VIC1 touched a trough of -305.59 $/MWh at 14:30, with a further dip to -239.23 $/MWh at 15:10, part of 117 negative intervals that day - consistent with strong rooftop/grid-scale solar output depressing midday prices. TAS1 and SA1 also saw substantial negative-price activity, with 109 and 90 negative intervals respectively. Even NSW1 and QLD1, which otherwise had firm prices, recorded 8 negative intervals each.
+SA1 was the volatility story of the day: prices touched 310.22 $/MWh in the late afternoon (around 16:00-16:10), with 6 five-minute intervals clearing above the $300 spike threshold and 19 intervals turning negative on the same day - a sign of a region swinging between tight and oversupplied conditions. VIC1 saw the sharpest dip, falling to -811.49 $/MWh around 14:30, part of a broader midday oversupply pattern that pushed 93 of its 288 intervals negative. TAS1 was even more persistently negative, with 78 negative intervals (roughly 27% of the day) and a low of -62.93 $/MWh, consistent with low demand (954 MW average) against ample renewable/hydro supply. NSW1 and QLD1 were comparatively quiet, each with just 2 negative intervals and no spikes.
 
 ## Today's spike outlook
-The model's most recent day-ahead run (generated this morning, targeting 2026-12-12) flags SA1 as the clear risk region, with a spike probability of 0.503, aligned with a forecast top of 34.8°C - hot conditions that typically lift air-conditioning demand against a historically thinner, wind-exposed supply stack. TAS1 sits at a moderate 0.112 with a top of 22.2°C. VIC1 (0.062) and NSW1 (0.059) are low-risk despite a forecast VIC1 top of 31.4°C, while QLD1 is lowest at 0.013 despite a forecast 33.1°C top, suggesting the model sees adequate supply margin there. Note: no model output exists yet specifically for today (2026-12-11); this is the latest available day-ahead view.
+The model's latest day-ahead run (generated this morning, targeting the 13th) flags SA1 as the standout risk: a 58.3% probability of a sub-$300 breach, aligned with a forecast top of 31.5°C and the region's history of swinging between scarcity and oversupply. QLD1's risk is negligible at 0.9% despite a similarly warm 31.6°C forecast, reflecting QLD1's deeper generation stack. VIC1 sits at 6.4% with a warm 29.7°C expected, NSW1 is at 4.3%, and TAS1 is lowest at 2.6% with a milder 25.5°C forecast.
 
 ## Bottom line
-SA1 is the region to watch, both from yesterday's price-cap spike and today's elevated model risk on the back of forecast heat - batteries and flexible load there should be positioned for volatility, while VIC1/TAS1 negative-price conditions suggest soft midday pricing is likely to persist.
+South Australia remains the key watch area - yesterday's $300+ spikes and negative-price swings line up with a model flagging better-than-even spike odds again on hot weather, while the rest of the NEM looks low-risk and, if anything, exposed to further negative-price periods in VIC1/TAS1 on mild demand.
 
 
 ---
-*28 figures verified against source data. Generated for $0.1377 in 47.59s.*
+*26 figures verified against source data. Generated for $0.2045 in 70.26s.*
