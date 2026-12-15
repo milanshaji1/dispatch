@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-14
+# NEM Daily Brief - 2026-12-16
 
 ## Yesterday at a glance
-Across the mainland regions, average prices on 13 December sat in a fairly tight band, with the NEM-wide average at 119.95 $/MWh and average demand around 4778.63 MW per region. NSW1 was the priciest region on average at 132.91 $/MWh, while TAS1 was the cheapest at 103.01 $/MWh. Demand peaked highest in NSW1 at 12502.76 MW, consistent with a warm day (tmax 32.5°C) and continued hot weather across QLD1 (tmax 33.0°C).
+Tuesday 15 December was a warm, mostly orderly day across the NEM, with the five-region average price at 143.9 $/MWh — though that average is skewed hard by South Australia. NSW led demand at an average of 9060.63 MW (peak 11458.13 MW), consistent with maximum temperatures near 32.3°C. Victoria and Tasmania were the cheapest regions, averaging 78.35 and 77.37 $/MWh respectively, both with cooler weather (tmax 21.9°C and 20.1°C).
 
 ## Notable events
-No region recorded a genuine price spike (>$300/MWh) yesterday - spike interval counts were zero everywhere (0 in SA1, and likewise for the other four regions). The closest approach was SA1, which touched a high of 292.03 $/MWh just after midnight (2026-12-13 00:15:00), followed by VIC1 at 276.07 $/MWh and NSW1 at 262.68 $/MWh - all overnight, pointing to brief supply/demand imbalances rather than daytime heat stress. SA1 also had the day's only negative price, dipping to -6.0 $/MWh at 2026-12-13 12:05:00 for a single 5-minute interval - a routine midday low-demand/high-renewables dip, not a market event of concern.
+South Australia was the day's outlier: price spiked to 23200.0 $/MWh in back-to-back intervals at 06:35–06:40, part of 10 intervals above $300/MWh that morning, pulling SA1's daily average up to 314.91 $/MWh — more than double every other region despite SA1 having by far the lowest demand (avg 1433.72 MW). This looks like a supply-side event (likely a generation or interconnector outage) rather than a demand-driven spike. Elsewhere it was quiet: Tasmania and Victoria both logged extended negative-price periods overnight (39 and 44 intervals below zero, troughs of -18.18 and -17.06 $/MWh), typical of high-wind, low-demand overnight conditions. QLD1 had one brief negative interval touching -3.0 $/MWh; NSW1 saw no spikes or negative prices.
 
 ## Today's spike outlook
-The model's latest day-ahead run (generated 2026-12-14 09:28:04) targets the next trading day, 15 December, as the current 14 December forecast has not yet rolled into the warehouse. SA1 stands out with a spike probability of 0.2 (forecast tmax 32.9°C) - SA1 is historically prone to spikes on hot, low-wind days given its thinner generation stack. The other regions are comparatively calm: NSW1 0.04 (tmax 33.6°C), TAS1 0.05, VIC1 0.04, and QLD1 0.03, all despite similarly warm forecast temperatures - suggesting adequate supply margins outside SA1.
+The model flags Tasmania as today's highest-risk region, with an average spike probability of 0.183 against a forecast top of 24.6°C — an unusual combination worth watching given TAS1's typically mild, low-price profile. South Australia is next at 0.133, with forecast heat to 35.0°C likely to keep tightness in the market after yesterday's event. Queensland sits at 0.038 with a forecast high of 33.5°C, while NSW1 (0.025) and VIC1 (0.027) are both low-risk with milder forecast temperatures.
 
 ## Bottom line
-Yesterday was an unremarkable trading day - no spikes, just one brief negative-price dip in SA1, and moderate average prices NEM-wide. The main thing on the radar is SA1's elevated spike risk heading into the next hot day; other regions look comfortable.
+Expect another calm day in NSW, QLD and VIC, but keep an eye on SA1 and TAS1 — SA1 is still digesting yesterday's extreme spike and both regions carry the market's highest spike probabilities today on the back of forecast heat.
 
 
 ---
-*22 figures verified against source data. Generated for $0.1903 in 75.83s.*
+*25 figures verified against source data. Generated for $0.1112 in 37.8s.*
