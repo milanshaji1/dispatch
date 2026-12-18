@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-17
+# NEM Daily Brief - 2026-12-18
 
 ## Yesterday at a glance
-On 16 December, prices were firm across the mainland and sharply elevated in the south. QLD1 averaged 132.57 $/MWh and NSW1 119.57 $/MWh, both consistent with summer demand (NSW1 averaged 8270.69 MW) and warm-to-hot weather (QLD1 tmax 33.0°C, NSW1 tmax 24.2°C). SA1 and TAS1 were the standouts, averaging 172.78 $/MWh and 238.38 $/MWh respectively, driven by a run of volatile intervals rather than sustained high demand - TAS1 demand averaged only 958.19 MW. VIC1 was the softest region, averaging 100.34 $/MWh with a run of negative prices during the day.
+Tuesday 17 December was a two-speed day. The mainland heavyweights ran hot and firm: NSW1 averaged 119.01 $/MWh and QLD1 120.60 $/MWh, consistent with warm maximum temperatures of 27.2°C in NSW and 32.5°C in Queensland lifting air-conditioning demand (NSW1 demand peaked at 11893.03 MW). By contrast, the southern regions were awash with midday renewable output: VIC1 averaged just 19.21 $/MWh for the day, with a median price of only 0.01 $/MWh, and SA1 and TAS1 also traded well below the mainland norm at 61.62 and 38.02 $/MWh respectively.
 
 ## Notable events
-TAS1 recorded an extreme spike to 23200.0 $/MWh at 05:55, followed by a second elevated interval of 4499.37 $/MWh shortly after - a classic morning-ramp tightness event, with 14 intervals over $300/MWh for the day. SA1 saw repeated afternoon spikes to 573.01 $/MWh (hit three separate times between 12:30 and 14:30) against a hot 37.6°C day, totalling 26 spike intervals. On the other side of the ledger, VIC1 touched a low of -68.41 $/MWh around 14:05, part of 7 negative intervals that afternoon, with SA1 also dipping negative on 8 intervals - a sign of midday solar oversupply in the south. NSW1 and QLD1 were comparatively orderly, with no spike or negative intervals recorded.
+Negative prices were common in the south: SA1 printed 103 negative 5-minute intervals, TAS1 112, and VIC1 123 out of 288 - roughly 40% of the trading day. Hourly averages show the trough sitting squarely in the 9am-5pm window (e.g. SA1 fell to -9.41 $/MWh average at 5pm), the classic signature of strong solar output outpacing midday demand. On the price-spike side, TAS1 recorded one interval above $300 at 350.04 $/MWh at 07:05am, likely a short morning-ramp constraint rather than a heat event. SA1's peak of 262.0 $/MWh stayed just under the $300 spike threshold. No spikes were recorded in NSW1 or QLD1 despite the heat, and demand in both stayed within normal bounds.
 
 ## Today's spike outlook
-The model's latest day-ahead forecast (generated 2026-12-17 01:48:33) targets the 18 December trading day - the most current guidance available this morning. It flags SA1 as the clear outlier, with a spike probability of 0.33 against a forecast top of 26.2°C - well above the other regions and consistent with yesterday's pattern of SA1 volatility on hot days. TAS1 sits at 0.02, NSW1 at 0.02, VIC1 at 0.01, and QLD1 lowest at 0.01, despite QLD1's hottest forecast top of 32.8°C - heat alone isn't translating to spike risk there, likely reflecting ample generation headroom.
+The model's latest run (generated just after midnight on 18 December) targets tomorrow's trading day, 19 December - no separate run has yet posted for today. For that outlook, TAS1 carries the highest spike risk at 11.2% (forecast top of 20.6°C), followed by SA1 at 10.0% with a forecast maximum of 29.8°C. The mainland majors look benign: VIC1 1.5%, QLD1 1.0%, and NSW1 just 0.5%. The SA1/TAS1 risk pairing is consistent with yesterday's pattern of volatile, renewable-driven pricing in the south rather than heat-driven demand stress.
 
 ## Bottom line
-South Australia remains the region to watch, with genuine spike risk building again on heat; Tasmania's extreme early-morning spike yesterday looks like a one-off tightness event rather than a recurring pattern. NSW1, QLD1 and VIC1 look set for an orderly trading day.
+Yesterday was quiet for spikes but noisy on the downside, with sustained negative pricing across the south from midday solar; today's model guidance (for the 19th) flags SA1 and TAS1 as the regions to watch for upside volatility, while NSW1 and QLD1 remain low-risk despite the warmer weather.
 
 
 ---
-*26 figures verified against source data. Generated for $0.1557 in 53.78s.*
+*22 figures verified against source data. Generated for $0.2344 in 89.81s.*
