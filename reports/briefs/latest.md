@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-20
+# NEM Daily Brief - 2026-12-21
 
 ## Yesterday at a glance
-Thursday 19 December was a two-speed day. The mainland energy markets of NSW and Queensland traded at solid but unremarkable levels, with average prices of 91.16 $/MWh in NSW1 and 81.89 $/MWh in QLD1, on demand averaging 7182.34 MW and 6627.56 MW respectively. The southern regions told a different story: SA1, TAS1 and VIC1 averaged just 23.94, 19.6 and 11.27 $/MWh, dragged down by extensive negative pricing, almost certainly reflecting strong renewable output outpacing demand in milder conditions.
+On 20 December, mainland demand and prices were unremarkable while the southern regions ran persistently soft. NSW led pricing with an average of 65.58 $/MWh and peak demand of 8370.96 MW, with QLD close behind at 61.36 $/MWh average. SA, TAS and VIC all averaged well under $50/MWh (47.93, 42.22 and 39.68 $/MWh respectively), reflecting mild weather (TAS max 21.1°C, VIC max 23.8°C) and ample supply relative to demand. SA was the day's warm outlier at 32.1°C but demand stayed low at an average of 1188.59 MW, suggesting strong rooftop/grid-scale solar and wind output rather than heat-driven stress.
 
 ## Notable events
-No region recorded a 5-minute price above the $300/MWh spike threshold yesterday (0 spike intervals NEM-wide). Negative pricing, however, was widespread in the south: SA1 saw 146 negative intervals (5-min periods) with a low of -93.0 $/MWh, VIC1 had 139 intervals bottoming at -68.41 $/MWh, and TAS1 had 135 intervals down to -72.69 $/MWh. Interestingly, all five regions still touched a brief high above $120/MWh at some point (e.g. SA1 peaked at 122.21 $/MWh), showing short-lived tightness even on an otherwise soft day. Overall, a quiet day for scarcity risk but an active one for negative-price exposure in the south.
+No region recorded a price spike above $300/MWh — spike interval counts were zero across the board (0 for NSW1, and likewise for the other four regions). The story was instead on the downside: SA, TAS and VIC all saw sustained negative pricing, consistent with high renewable output outpacing demand. TAS recorded 88 negative 5-minute intervals and a low of -330.83 $/MWh; VIC had 90 negative intervals and a trough of -309.88 $/MWh, and SA logged 91 negative intervals with a milder low of -17.52 $/MWh. Despite the negative pricing, peak prices still touched three-digit levels in SA (165.69 $/MWh) and VIC (148.67 $/MWh), indicating sharp intraday swings rather than a flat low-price day.
 
 ## Today's spike outlook
-The model flags South Australia as the clear risk region today, with a spike probability of 0.143 against a forecast top temperature of 30.0°C - consistent with yesterday's actual SA1 maximum of 30.1°C, as hot, likely low-wind conditions persist and push up air-conditioning demand against potentially thin wind generation. Tasmania is a distant second at 0.048 with a forecast top of 21.6°C. The mainland east coast remains low-risk: VIC1 0.013, NSW1 0.012 and QLD1 0.006, all with mild forecast maximums in the low-to-mid 20s°C.
+The model's latest day-ahead run (generated 21 December) targets the **22 December** trading day — the most recent forecast available — and shows low spike risk nationwide. TAS1 carries the highest probability at 0.2, followed by VIC1 at 0.1 and SA1 at 0.08. QLD1 and NSW1 are both negligible at 0.02 and 0.0 respectively. Forecast maximum temperatures support this: NSW1 is expected at a mild 26.8°C, while VIC1 is forecast to be notably hot at 39.0°C — the heat is the main driver pushing VIC1's and the broader southern grid's risk slightly higher than the mainland north.
 
 ## Bottom line
-Yesterday was spike-free but negative-price-heavy in the south; today the model sees South Australia as the one region worth watching, driven by forecast heat, while the rest of the NEM looks set for another calm day.
+Yesterday was a quiet, low-spike day dominated by negative pricing in the south from strong renewable supply; today's forecasts show continued low spike risk everywhere, with TAS1 and a hot VIC1 (39°C) worth the closest watch into tomorrow's trading day.
 
 
 ---
-*23 figures verified against source data. Generated for $0.0703 in 30.46s.*
+*26 figures verified against source data. Generated for $0.1010 in 44.89s.*
