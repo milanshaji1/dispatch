@@ -1,17 +1,14 @@
-# NEM Daily Brief - 2026-12-21
+# NEM Daily Brief - 2026-12-23
 
 ## Yesterday at a glance
-On 20 December, mainland demand and prices were unremarkable while the southern regions ran persistently soft. NSW led pricing with an average of 65.58 $/MWh and peak demand of 8370.96 MW, with QLD close behind at 61.36 $/MWh average. SA, TAS and VIC all averaged well under $50/MWh (47.93, 42.22 and 39.68 $/MWh respectively), reflecting mild weather (TAS max 21.1°C, VIC max 23.8°C) and ample supply relative to demand. SA was the day's warm outlier at 32.1°C but demand stayed low at an average of 1188.59 MW, suggesting strong rooftop/grid-scale solar and wind output rather than heat-driven stress.
+On 22 December, prices were firm but unremarkable in NSW and Queensland while the southern grid saw sharp volatility. Average prices were 95.25 $/MWh in NSW1, 96.59 $/MWh in VIC1, 91.78 $/MWh in QLD1, 74.01 $/MWh in SA1 and 67.61 $/MWh in TAS1. NSW1 carried the system, with the highest average demand at 7815.96 MW and a peak of 10739.04 MW, with VIC1 close behind at 7118.07 MW average. It was a hot day in the south, with maximum temperatures reaching 38.9°C in Victoria, 37.5°C in South Australia and 36.6°C in Tasmania, well above NSW1's 27.1°C.
 
 ## Notable events
-No region recorded a price spike above $300/MWh — spike interval counts were zero across the board (0 for NSW1, and likewise for the other four regions). The story was instead on the downside: SA, TAS and VIC all saw sustained negative pricing, consistent with high renewable output outpacing demand. TAS recorded 88 negative 5-minute intervals and a low of -330.83 $/MWh; VIC had 90 negative intervals and a trough of -309.88 $/MWh, and SA logged 91 negative intervals with a milder low of -17.52 $/MWh. Despite the negative pricing, peak prices still touched three-digit levels in SA (165.69 $/MWh) and VIC (148.67 $/MWh), indicating sharp intraday swings rather than a flat low-price day.
+The heat and tight local supply-demand balances produced real volatility in the south. VIC1 printed 25 spike intervals (price above $300/MWh) out of 288, with a peak of 2783.1 $/MWh, alongside 31 negative-price intervals and a trough of -668.59 $/MWh — a classic hot-day swing between scarcity pricing and midday renewable oversupply. SA1 was similarly volatile but skewed negative: 94 of 288 intervals printed below zero (minimum -157.21 $/MWh), even as 6 intervals spiked as high as 3300.0 $/MWh. TAS1 saw a smaller but still notable swing, with 9 spike intervals (max 523.82 $/MWh) and 27 negative intervals. By contrast, NSW1 and QLD1 were quiet, with zero spike and zero negative intervals in both regions (0 and 0 spikes respectively).
 
 ## Today's spike outlook
-The model's latest day-ahead run (generated 21 December) targets the **22 December** trading day — the most recent forecast available — and shows low spike risk nationwide. TAS1 carries the highest probability at 0.2, followed by VIC1 at 0.1 and SA1 at 0.08. QLD1 and NSW1 are both negligible at 0.02 and 0.0 respectively. Forecast maximum temperatures support this: NSW1 is expected at a mild 26.8°C, while VIC1 is forecast to be notably hot at 39.0°C — the heat is the main driver pushing VIC1's and the broader southern grid's risk slightly higher than the mainland north.
-
-## Bottom line
-Yesterday was a quiet, low-spike day dominated by negative pricing in the south from strong renewable supply; today's forecasts show continued low spike risk everywhere, with TAS1 and a hot VIC1 (39°C) worth the closest watch into tomorrow's trading day.
+The model's latest day-ahead run (generated this morning) targets the 2026-12-24 trading day. Spike risk is led by South Australia at 9.9%, followed by Tasmania at 7.0%, NSW1 at 5.0%, Queensland at 3.8% and Victoria lowest at 3.4%. Forecast temperatures ease noticeably in the south — 19.3°C in SA1, 20.1°C in TAS1 and {{16.9|SELECT round(
 
 
 ---
-*26 figures verified against source data. Generated for $0.1010 in 44.89s.*
+*32 figures verified against source data. Generated for $0.1256 in 58.81s.*
