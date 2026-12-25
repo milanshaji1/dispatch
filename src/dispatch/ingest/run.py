@@ -1,7 +1,6 @@
-"""Ingestion entrypoint: python -m dispatch.ingest.run --months 24"""
+"""Ingestion entrypoint: python -m dispatch.ingest.run"""
 from __future__ import annotations
 
-import argparse
 import logging
 
 from dispatch import db
@@ -12,13 +11,10 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--months", type=int, default=24, help="months of history")
-    args = parser.parse_args()
-
-    prices = ingest_prices(months_back=args.months)
-    weather = ingest_weather(months_back=args.months)
+    prices = ingest_prices()
+    weather = ingest_weather()
     db.rebuild()
+    db.export_recent()
     print(
         f"Ingest complete: {len(prices):,} price rows, "
         f"{len(weather):,} weather rows -> data/dispatch.duckdb"
