@@ -9,30 +9,49 @@ evening before D:
   temperature forecast, which is what the live system feeds in at
   prediction time)
 - calendar features of D itself
+
+Training and serving share this code and the loader below. The live forecast
+is the same table with one extra row per region, holding weather but no prices.
 """
 from __future__ import annotations
+
+from datetime import date
 
 import pandas as pd
 
 from dispatch import db
-from dispatch.config import PARQUET_DIR, SPIKE_THRESHOLD
+from dispatch.config import MIN_INTERVALS, PARQUET_DIR, REGIONS, SPIKE_THRESHOLD
 
 LAGS = [1, 2, 3, 7]
 ROLLS = [7, 30]
 
 
-def load_daily() -> pd.DataFrame:
+def load_daily(target: date | None = None) -> pd.DataFrame:
+    """Complete region-days joined to weather.
+
+    With `target`, history stops the day before it and each region gains one
+    row for the target day: its weather, and no prices. A part-published day
+    is left out, because its handful of intervals would pass for a real day.
+    """
     con = db.connect(read_only=True)
-    daily = con.execute("SELECT * FROM daily ORDER BY region, date").fetchdf()
+    daily = con.execute(
+        "SELECT * FROM daily WHERE n_intervals >= ? ORDER BY region, date", [MIN_INTERVALS]
+    ).fetchdf()
     weather = con.execute("SELECT * FROM weather ORDER BY region, date").fetchdf()
     con.close()
     daily["date"] = pd.to_datetime(daily["date"])
     weather["date"] = pd.to_datetime(weather["date"])
+    if target is not None:
+        day = pd.Timestamp(target)
+        future = pd.DataFrame({"region": list(REGIONS), "date": day})
+        daily = pd.concat([daily[daily["date"] < day], future], ignore_index=True)
     return daily.merge(weather, on=["region", "date"], how="left")
 
 
 def build_features(df: pd.DataFrame | None = None) -> pd.DataFrame:
     df = df if df is not None else load_daily()
+    if df.duplicated(["region", "date"]).any():
+        raise ValueError("duplicate region-days: lags would point at the wrong day")
     df = df.sort_values(["region", "date"]).copy()
     df["spike"] = (df["max_rrp"] >= SPIKE_THRESHOLD).astype(int)
 
@@ -64,7 +83,7 @@ def build_features(df: pd.DataFrame | None = None) -> pd.DataFrame:
     feats["tmax_delta"] = feats["tmax"] - feats["tmax_lag1"]
 
     # Calendar.
-    feats["dow"] = df["date"].dt.dayofweek
+    feats["dow"] = df["date"].dt.day_of_week
     feats["month"] = df["date"].dt.month
     feats["is_weekend"] = (feats["dow"] >= 5).astype(int)
     feats["region_code"] = feats["region"].astype("category").cat.codes
@@ -72,9 +91,6 @@ def build_features(df: pd.DataFrame | None = None) -> pd.DataFrame:
     # Drop warm-up rows where long rollups are undefined.
     feats = feats.dropna(subset=[f"spike_roll{max(ROLLS)}_mean"]).reset_index(drop=True)
     return feats
-
-
-FEATURE_COLS = None  # resolved at train time: everything except region/date/spike
 
 
 def feature_columns(feats: pd.DataFrame) -> list[str]:
