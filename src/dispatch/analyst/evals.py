@@ -15,7 +15,7 @@ from dispatch import db
 from dispatch.analyst.llm import UsageTracker
 from dispatch.analyst.tools import TOOL_SCHEMAS, execute_tool
 from dispatch.analyst.verify import _values_match
-from dispatch.config import EVALS_DIR, REGIONS
+from dispatch.config import EVALS_DIR, REGIONS, nem_today
 
 ANSWER_SYSTEM = """\
 You are a data analyst answering questions about Australia's National
@@ -120,7 +120,7 @@ def ask(question: str, tracker: UsageTracker) -> str:
     messages = [{"role": "user", "content": question}]
     for _ in range(MAX_TOOL_TURNS):
         response = tracker.create(
-            max_tokens=1000, system=ANSWER_SYSTEM, tools=TOOL_SCHEMAS, messages=messages
+            max_tokens=4000, system=ANSWER_SYSTEM, tools=TOOL_SCHEMAS, messages=messages
         )
         if response.stop_reason != "tool_use":
             return "".join(b.text for b in response.content if b.type == "text").strip()
@@ -137,7 +137,7 @@ def ask(question: str, tracker: UsageTracker) -> str:
 
 
 def main() -> None:
-    asof = date.today()
+    asof = nem_today()
     golden = build_golden_set(asof)
 
     con = db.connect(read_only=True)
