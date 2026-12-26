@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-25
+# NEM Daily Brief - 2026-12-26
 
 ## Yesterday at a glance
-Tuesday 24 December was a mild, low-stress day across the NEM. Demand and prices in the mainland eastern states were unremarkable: NSW1 averaged 64.90 $/MWh and QLD1 65.28 $/MWh, with QLD1 running the hottest top temperature of the day at 32.1°C. The southern regions told a different story: SA1, TAS1 and VIC1 all averaged well below zero or near zero, with VIC1 posting an average price of -12.22 $/MWh and TAS1 -8.83 $/MWh, reflecting mild temperatures (17-20°C across SA1/TAS1/VIC1) and soft demand rather than any supply stress.
+Boxing Day trading (2026-12-25) was a soft, low-demand day across the NEM, and pricing reflected that. NSW1 held the highest average price at 45.37 $/MWh, followed by QLD1 at 33.49 $/MWh, while the southern states spent much of the day underwater: SA1 averaged just 3.72 $/MWh, and both TAS1 (-20.02 $/MWh) and VIC1 (-22.73 $/MWh) closed with negative daily averages. Demand was correspondingly light, with NSW1 the highest-demand region (average 6195.02 MW, peak 6998.61 MW) and SA1 the lightest (average 790.69 MW).
 
 ## Notable events
-No region recorded a price spike above the $300/MWh threshold yesterday (0 spike intervals NEM-wide). The story was negative pricing in the south: VIC1 had 171 negative 5-minute intervals (as low as -73.76 $/MWh), TAS1 had 149 intervals (low of -77.79 $/MWh), and SA1 had 126 intervals. SA1 also saw a brief morning price firm-up, peaking at 262.0 $/MWh around 7:10am NEM time before easing back - a short ramp event, not a sustained spike, and it stayed under the $300 threshold.
+No region recorded a price spike above $300/MWh yesterday — spike interval counts were zero everywhere (0 in SA1 and the same across NSW1, QLD1, TAS1 and VIC1). The real story was persistent negative pricing in the holiday low-demand window: VIC1 printed negative prices in 174 of 288 five-minute intervals, TAS1 in 169, SA1 in 152, and QLD1 in 113 intervals — consistent with weak Boxing Day load running into ample generation. TAS1 also touched the day's lowest print, -179.4 $/MWh. NSW1 was the outlier, staying firm with only 1 negative interval all day.
 
 ## Today's spike outlook
-The model's latest day-ahead run (generated for the 26 December trading day, the most recent forecast available in the system) points to low spike risk across the board, with the south again the relative hot spot: SA1 19.8%, TAS1 9.9%, VIC1 1.3%, NSW1 1.9%, and QLD1 lowest at 1.2%. Forecast maximum temperatures support this pattern - SA1 is expected to reach 26.1°C and TAS1 22.1°C, mild warming that nudges demand up without being extreme.
+The model's latest day-ahead run (generated early on 2026-12-26) targets the next trading day, 2026-12-27, and flags SA1 as the clear risk region: spike probability 0.317 against a forecast top of 26.0°C — warm enough to lift air-conditioning load in a state that leans on limited local generation and interconnector flows. Other regions look comparatively calm: TAS1 0.061 (forecast top 21.5°C), QLD1 0.055, VIC1 0.035 (forecast top 22.9°C), and NSW1 lowest at 0.029. Forecast temperatures for NSW1 and QLD1 were not available in this run; QLD1's own observed maximum yesterday was a mild 26.8°C, suggesting no unusual heat buildup there either.
 
 ## Bottom line
-Christmas Day conditions should stay calm: no spike risk of note anywhere, with SA1 carrying the only mentionable (but still modest, ~20%) probability, while the main theme to watch remains oversupply-driven negative pricing in the south rather than any tightness.
+Yesterday was quiet and spike-free, with holiday demand pushing the southern states into sustained negative pricing; the only meaningful risk on the model's radar for the next trading day is SA1, where warm weather and modest local supply margins lift spike odds to roughly one-in-three.
 
 
 ---
-*19 figures verified against source data. Generated for $0.1196 in 39.47s.*
+*24 figures verified against source data. Generated for $0.1397 in 55.44s.*
