@@ -5,7 +5,7 @@
     "n_questions": 30,
     "n_correct": 30,
     "accuracy": 1.0,
-    "total_cost_usd": 0.2316,
+    "total_cost_usd": 0.1544,
     "mean_latency_s": 4.46
   },
   "results": [
@@ -14,7 +14,7 @@
       "truth": "73.58",
       "answer": "73.58",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 4.0,
       "n_calls": 2
     },
@@ -23,7 +23,7 @@
       "truth": "134.89",
       "answer": "134.89",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 4.11,
       "n_calls": 2
     },
@@ -32,7 +32,7 @@
       "truth": "9776.65",
       "answer": "9776.65",
       "correct": true,
-      "cost_usd": 0.00746,
+      "cost_usd": 0.00497,
       "latency_s": 5.78,
       "n_calls": 2
     },
@@ -41,7 +41,7 @@
       "truth": "0",
       "answer": "0",
       "correct": true,
-      "cost_usd": 0.0079,
+      "cost_usd": 0.00527,
       "latency_s": 3.99,
       "n_calls": 2
     },
@@ -50,7 +50,7 @@
       "truth": "76.21",
       "answer": "76.21",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 3.76,
       "n_calls": 2
     },
@@ -59,7 +59,7 @@
       "truth": "128.91",
       "answer": "128.91",
       "correct": true,
-      "cost_usd": 0.0076,
+      "cost_usd": 0.00507,
       "latency_s": 4.98,
       "n_calls": 2
     },
@@ -68,7 +68,7 @@
       "truth": "7723.98",
       "answer": "7723.98",
       "correct": true,
-      "cost_usd": 0.00741,
+      "cost_usd": 0.00494,
       "latency_s": 3.99,
       "n_calls": 2
     },
@@ -77,7 +77,7 @@
       "truth": "4",
       "answer": "4",
       "correct": true,
-      "cost_usd": 0.0079,
+      "cost_usd": 0.00527,
       "latency_s": 4.59,
       "n_calls": 2
     },
@@ -86,7 +86,7 @@
       "truth": "-6.55",
       "answer": "-6.55",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 3.97,
       "n_calls": 2
     },
@@ -95,7 +95,7 @@
       "truth": "105.1",
       "answer": "105.10",
       "correct": true,
-      "cost_usd": 0.00761,
+      "cost_usd": 0.00507,
       "latency_s": 4.56,
       "n_calls": 2
     },
@@ -104,7 +104,7 @@
       "truth": "2401.87",
       "answer": "2401.87",
       "correct": true,
-      "cost_usd": 0.00739,
+      "cost_usd": 0.00493,
       "latency_s": 4.65,
       "n_calls": 2
     },
@@ -113,7 +113,7 @@
       "truth": "303",
       "answer": "303",
       "correct": true,
-      "cost_usd": 0.00788,
+      "cost_usd": 0.00525,
       "latency_s": 3.84,
       "n_calls": 2
     },
@@ -122,7 +122,7 @@
       "truth": "33.82",
       "answer": "33.82",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 4.14,
       "n_calls": 2
     },
@@ -131,7 +131,7 @@
       "truth": "88.21",
       "answer": "88.21",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 4.31,
       "n_calls": 2
     },
@@ -140,7 +140,7 @@
       "truth": "1372.64",
       "answer": "1372.64",
       "correct": true,
-      "cost_usd": 0.00741,
+      "cost_usd": 0.00494,
       "latency_s": 4.3,
       "n_calls": 2
     },
@@ -149,7 +149,7 @@
       "truth": "22",
       "answer": "22",
       "correct": true,
-      "cost_usd": 0.0079,
+      "cost_usd": 0.00527,
       "latency_s": 4.6,
       "n_calls": 2
     },
@@ -158,7 +158,7 @@
       "truth": "8.09",
       "answer": "8.09",
       "correct": true,
-      "cost_usd": 0.00764,
+      "cost_usd": 0.00509,
       "latency_s": 4.66,
       "n_calls": 2
     },
@@ -167,7 +167,7 @@
       "truth": "179.75",
       "answer": "179.75",
       "correct": true,
-      "cost_usd": 0.0076,
+      "cost_usd": 0.00507,
       "latency_s": 5.63,
       "n_calls": 2
     },
@@ -176,7 +176,7 @@
       "truth": "8246.49",
       "answer": "8246.49",
       "correct": true,
-      "cost_usd": 0.00741,
+      "cost_usd": 0.00494,
       "latency_s": 3.81,
       "n_calls": 2
     },
@@ -185,7 +185,7 @@
       "truth": "207",
       "answer": "207",
       "correct": true,
-      "cost_usd": 0.0079,
+      "cost_usd": 0.00527,
       "latency_s": 4.53,
       "n_calls": 2
     },
@@ -194,7 +194,7 @@
       "truth": "QLD1",
       "answer": "QLD1",
       "correct": true,
-      "cost_usd": 0.0079,
+      "cost_usd": 0.00527,
       "latency_s": 4.73,
       "n_calls": 2
     },
@@ -203,7 +203,7 @@
       "truth": "SA1",
       "answer": "SA1",
       "correct": true,
-      "cost_usd": 0.0076,
+      "cost_usd": 0.00507,
       "latency_s": 5.09,
       "n_calls": 2
     },
@@ -212,7 +212,7 @@
       "truth": "NSW1",
       "answer": "NSW1",
       "correct": true,
-      "cost_usd": 0.00775,
+      "cost_usd": 0.00517,
       "latency_s": 4.23,
       "n_calls": 2
     },
@@ -221,7 +221,7 @@
       "truth": "10",
       "answer": "10",
       "correct": true,
-      "cost_usd": 0.00784,
+      "cost_usd": 0.00523,
       "latency_s": 6.34,
       "n_calls": 2
     },
@@ -230,7 +230,7 @@
       "truth": "SA1",
       "answer": "SA1",
       "correct": true,
-      "cost_usd": 0.00839,
+      "cost_usd": 0.00559,
       "latency_s": 3.97,
       "n_calls": 2
     },
@@ -239,7 +239,7 @@
       "truth": "20300.0",
       "answer": "20300.00",
       "correct": true,
-      "cost_usd": 0.00784,
+      "cost_usd": 0.00523,
       "latency_s": 4.61,
       "n_calls": 2
     },
@@ -248,7 +248,7 @@
       "truth": "101.36",
       "answer": "101.36",
       "correct": true,
-      "cost_usd": 0.00788,
+      "cost_usd": 0.00525,
       "latency_s": 4.88,
       "n_calls": 2
     },
@@ -257,7 +257,7 @@
       "truth": "2026-06-22",
       "answer": "2026-06-22",
       "correct": true,
-      "cost_usd": 0.00841,
+      "cost_usd": 0.00561,
       "latency_s": 3.96,
       "n_calls": 2
     },
@@ -266,7 +266,7 @@
       "truth": "22.9",
       "answer": "22.9",
       "correct": true,
-      "cost_usd": 0.0074,
+      "cost_usd": 0.00493,
       "latency_s": 3.77,
       "n_calls": 2
     },
@@ -275,7 +275,7 @@
       "truth": "288",
       "answer": "288",
       "correct": true,
-      "cost_usd": 0.00772,
+      "cost_usd": 0.00515,
       "latency_s": 4.17,
       "n_calls": 2
     }
