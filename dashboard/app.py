@@ -27,13 +27,13 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def price_chart(daily: pd.DataFrame, column: str, title: str, scale: str = "linear"):
+def price_chart(daily: pd.DataFrame, column: str, **y):
     return (
         alt.Chart(daily)
         .mark_line()
         .encode(
             x=alt.X("date:T", title=None),
-            y=alt.Y(f"{column}:Q", title=title, scale=alt.Scale(type=scale)),
+            y=alt.Y(f"{column}:Q", title="AUD/MWh", **y),
             color=alt.Color("region:N", title=None),
             tooltip=["region", "date:T", alt.Tooltip(f"{column}:Q", format=",.0f")],
         )
@@ -65,9 +65,16 @@ with tab_market:
 
     daily = pd.read_csv(REPORTS_DIR / "daily.csv", parse_dates=["date"])
     st.subheader("Average price each day, last 60 days")
-    st.altair_chart(price_chart(daily, "avg_rrp", "AUD/MWh"), width="stretch")
+    st.altair_chart(price_chart(daily, "avg_rrp"), width="stretch")
     st.subheader("Highest 5-minute price each day")
-    st.altair_chart(price_chart(daily, "max_rrp", "AUD/MWh", "symlog"), width="stretch")
+    # Evenly spaced up to about 100, then a log scale. The gridline at 300 is the spike threshold.
+    peaks = price_chart(
+        daily,
+        "max_rrp",
+        scale=alt.Scale(type="symlog", constant=100),
+        axis=alt.Axis(values=[0, 100, 300, 1000, 3000, 10000, 20000]),
+    )
+    st.altair_chart(peaks, width="stretch")
 
 with tab_brief:
     # Streamlit sets text between two dollar signs as a formula.
