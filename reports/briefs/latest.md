@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-27
+# NEM Daily Brief - 2026-12-28
 
 ## Yesterday at a glance
-Saturday 26 December was a soft demand day across the NEM, consistent with the post-Christmas lull. Average prices were low-to-moderate everywhere: NSW1 48.14 AUD/MWh, QLD1 43.96 AUD/MWh, SA1 28.94 AUD/MWh, TAS1 22.26 AUD/MWh, and VIC1 the cheapest at just 14.7 AUD/MWh. Demand was highest in the two biggest regions, with NSW1 averaging 5629.38 MW and QLD1 5515.5 MW, while SA1 and TAS1 remained small at 837.51 MW and 931.49 MW respectively. Weather was mild-to-warm, with QLD1 the hottest region at 29.8°C and SA1 at 27.5°C.
+Sunday was a mild, low-stress day across the NEM. Average prices sat in a narrow band, from 57.28 AUD/MWh in TAS1 to 64.81 AUD/MWh in NSW1, with no $300/MWh spikes recorded anywhere (0 spike intervals across all five regions). Demand was typical for a summer Sunday, peaking at 8898.02 MW in QLD1 and 8788.74 MW in NSW1. SA1 stood out on the low side of the price ledger, with its average of 59.58 AUD/MWh masking a wide swing down to negative territory.
 
 ## Notable events
-No price spikes occurred anywhere: every region logged 0 intervals above $300/MWh, with the highest 5-minute price of the day being 120.44 AUD/MWh in SA1. The bigger story was negative pricing, driven by strong rooftop and grid-scale solar output over the holiday period against low demand. VIC1 recorded negative prices in 173 of its 288 five-minute intervals, with a low of -59.58 AUD/MWh. TAS1 also printed deeply negative prices, down to -56.65 AUD/MWh across 106 intervals. SA1 (118 intervals) and QLD1 (115 intervals) saw similar patterns, while NSW1 was comparatively moderate with 70 negative intervals.
+No price spikes occurred in any region. Negative pricing, however, was widespread, consistent with a sunny Sunday and soft underlying demand. SA1 saw the deepest and most frequent negative pricing, with 27.1% of intervals below zero and a trough of -44.00 AUD/MWh at 15:50 — classic midday solar oversupply. QLD1 also had a high share of negative intervals (23.6%), while NSW1 was comparatively tame at 10.1%. SA1's daily high of 162.26 AUD/MWh came early, at 04:30, well short of the spike threshold. QLD1's peak of 130.02 AUD/MWh landed at 19:05 during the evening ramp. Overall, a quiet day for upside risk but an active one for negative-price events.
 
 ## Today's spike outlook
-The model's latest day-ahead forecast currently available in the warehouse targets 2026-12-28 (no run yet for 2026-12-27), so we present it as the best current read on near-term risk. It flags SA1 as the standout risk, with a spike probability of 0.712 alongside a forecast top temperature of 32.8°C - a classic hot, low-wind setup for South Australia. VIC1 is next most exposed at 0.186 probability with a forecast high of 33.6°C. Risk is low elsewhere: TAS1 0.099, QLD1 0.033 despite a hot 32.0°C forecast, and NSW1 lowest at 0.014 with a milder 27.5°C expected.
+The model flags SA1 as the clear risk today, with a spike probability of 0.78 against a forecast top temperature of 32.5°C — hot, low-wind conditions that typically squeeze reserves in that market. VIC1 carries a moderate probability of 0.35 alongside its own warm forecast of 33.7°C, the hottest of the five regions today. TAS1 sits at 0.13, while QLD1 (0.02) and NSW1 (0.01) look low-risk despite QLD1's own hot forecast of 31.6°C, pointing to more comfortable supply margins there.
 
 ## Bottom line
-Yesterday was quiet - no spikes and widespread negative pricing from strong solar generation into soft holiday demand. The near-term risk to watch is South Australia heading into hot, low-wind conditions, where spike probability is elevated well above the other regions.
+Yesterday was benign — no spikes, just a dose of solar-driven negative pricing, most notably in SA1. Today the heat shifts risk firmly onto SA1 and, to a lesser extent, VIC1; other regions should trade normally.
 
 
 ---
-*29 figures verified against source data. Generated for $0.0682 in 44.92s.*
+*23 figures verified against source data ([queries](../evidence/2026-12-28.json)). Generated for $0.0403 in 27.72s.*

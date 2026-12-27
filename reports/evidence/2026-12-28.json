@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-28",
+ "covers": "2026-12-27",
+ "edition": "full",
+ "figures": [
+  {
+   "claimed": "57.28",
+   "actual": "57.28",
+   "sql": "SELECT round(avg_rrp,2) FROM daily WHERE region='TAS1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "64.81",
+   "actual": "64.81",
+   "sql": "SELECT round(avg_rrp,2) FROM daily WHERE region='NSW1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "0",
+   "actual": "0",
+   "sql": "SELECT sum(spike_intervals) FROM daily WHERE date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "8898.02",
+   "actual": "8898.02",
+   "sql": "SELECT max_demand FROM daily WHERE region='QLD1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "8788.74",
+   "actual": "8788.74",
+   "sql": "SELECT max_demand FROM daily WHERE region='NSW1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "59.58",
+   "actual": "59.58",
+   "sql": "SELECT round(avg_rrp,2) FROM daily WHERE region='SA1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "27.1",
+   "actual": "27.1",
+   "sql": "SELECT round(negative_intervals*100.0/n_intervals,1) FROM daily WHERE region='SA1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "-44.00",
+   "actual": "-44.0",
+   "sql": "SELECT min_rrp FROM daily WHERE region='SA1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "15:50",
+   "actual": "15:50",
+   "sql": "SELECT strftime(settlement_ts,'%H:%M') FROM prices WHERE region='SA1' AND nem_date=DATE '2026-12-27' ORDER BY rrp ASC LIMIT 1"
+  },
+  {
+   "claimed": "23.6",
+   "actual": "23.6",
+   "sql": "SELECT round(negative_intervals*100.0/n_intervals,1) FROM daily WHERE region='QLD1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "10.1",
+   "actual": "10.1",
+   "sql": "SELECT round(negative_intervals*100.0/n_intervals,1) FROM daily WHERE region='NSW1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "162.26",
+   "actual": "162.26",
+   "sql": "SELECT max_rrp FROM daily WHERE region='SA1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "04:30",
+   "actual": "04:30",
+   "sql": "SELECT strftime(settlement_ts,'%H:%M') FROM prices WHERE region='SA1' AND nem_date=DATE '2026-12-27' ORDER BY rrp DESC LIMIT 1"
+  },
+  {
+   "claimed": "130.02",
+   "actual": "130.02",
+   "sql": "SELECT max_rrp FROM daily WHERE region='QLD1' AND date=DATE '2026-12-27'"
+  },
+  {
+   "claimed": "19:05",
+   "actual": "19:05",
+   "sql": "SELECT strftime(settlement_ts,'%H:%M') FROM prices WHERE region='QLD1' AND nem_date=DATE '2026-12-27' ORDER BY rrp DESC LIMIT 1"
+  },
+  {
+   "claimed": "0.78",
+   "actual": "0.78",
+   "sql": "SELECT round(spike_probability,2) FROM forecasts WHERE region='SA1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "32.5",
+   "actual": "32.5",
+   "sql": "SELECT tmax_forecast FROM forecasts WHERE region='SA1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "0.35",
+   "actual": "0.35",
+   "sql": "SELECT round(spike_probability,2) FROM forecasts WHERE region='VIC1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "33.7",
+   "actual": "33.7",
+   "sql": "SELECT tmax_forecast FROM forecasts WHERE region='VIC1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "0.13",
+   "actual": "0.13",
+   "sql": "SELECT round(spike_probability,2) FROM forecasts WHERE region='TAS1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "0.02",
+   "actual": "0.02",
+   "sql": "SELECT round(spike_probability,2) FROM forecasts WHERE region='QLD1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "0.01",
+   "actual": "0.01",
+   "sql": "SELECT round(spike_probability,2) FROM forecasts WHERE region='NSW1' AND target_date=DATE '2026-12-28'"
+  },
+  {
+   "claimed": "31.6",
+   "actual": "31.6",
+   "sql": "SELECT tmax_forecast FROM forecasts WHERE region='QLD1' AND target_date=DATE '2026-12-28'"
+  }
+ ]
+}
