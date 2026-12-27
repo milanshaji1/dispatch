@@ -3,12 +3,12 @@
 These are the checks a production pipeline would run before letting anything
 downstream (model, analyst) touch the warehouse.
 """
-from datetime import date, timedelta
+from datetime import timedelta
 
 import duckdb
 import pytest
 
-from dispatch.config import DB_PATH, REGIONS
+from dispatch.config import DB_PATH, MIN_INTERVALS, REGIONS, nem_today
 
 
 @pytest.fixture(scope="module")
@@ -41,27 +41,31 @@ def test_timestamps_on_5min_grid(con):
     assert off_grid == 0
 
 
-def test_interval_completeness(con):
-    """Completed days should have 288 5-min intervals; tolerate rare AEMO gaps."""
-    short_days = con.execute(
-        """
-        SELECT count(*) FROM daily
-        WHERE n_intervals < 285
-          AND date < current_date  -- today is legitimately partial
-          AND date > (SELECT min(date) FROM daily)  -- first day partial by ingest window
-        """
-    ).fetchone()[0]
-    total_days = con.execute(
-        "SELECT count(*) FROM daily WHERE date < current_date"
-    ).fetchone()[0]
-    assert short_days / max(total_days, 1) < 0.01, f"{short_days}/{total_days} short days"
+def test_every_past_day_is_complete(con):
+    """Only the latest day may still be filling up."""
+    short = con.execute(
+        "SELECT region, date, n_intervals FROM daily WHERE n_intervals < ? "
+        "AND date < (SELECT max(date) FROM daily)",
+        [MIN_INTERVALS],
+    ).fetchall()
+    assert not short, f"short days: {short[:5]}"
+
+
+def test_no_day_is_missing(con):
+    """The lag features count rows, so a missing day would shift every lag after it."""
+    missing = con.execute(
+        "SELECT region, date_diff('day', min(date), max(date)) + 1 - count(*) AS n "
+        "FROM daily GROUP BY region HAVING n > 0"
+    ).fetchall()
+    assert not missing, f"missing days: {missing}"
 
 
 def test_prices_within_market_bounds(con):
-    """NEM floor is -$1,000/MWh; cap (MPC) is ~$17,500-20,300 depending on year."""
+    """The floor is -$1,000/MWh. The cap rises every July ($23,200 in 2026-27), so
+    the limit leaves room: it is here to catch corrupt data, not a new cap."""
     lo, hi = con.execute("SELECT min(rrp), max(rrp) FROM prices").fetchone()
     assert lo >= -1100
-    assert hi <= 25000
+    assert hi <= 40000
 
 
 def test_demand_plausible(con):
@@ -83,8 +87,8 @@ def test_negative_demand_only_in_solar_heavy_regions(con):
 
 def test_data_is_fresh(con):
     """Latest settlement should be within the last 3 days (AEMO publishes daily)."""
-    latest = con.execute("SELECT max(CAST(settlement_ts AS DATE)) FROM prices").fetchone()[0]
-    assert latest >= date.today() - timedelta(days=3)
+    latest = con.execute("SELECT max(nem_date) FROM prices").fetchone()[0]
+    assert latest >= nem_today() - timedelta(days=3)
 
 
 def test_weather_covers_all_regions_recently(con):
@@ -93,7 +97,7 @@ def test_weather_covers_all_regions_recently(con):
     rows = con.execute(
         "SELECT region, max(date) FROM weather GROUP BY region"
     ).fetchall()
-    stale = {r for r, latest in rows if latest.date() < date.today() - timedelta(days=10)}
+    stale = {r for r, latest in rows if latest.date() < nem_today() - timedelta(days=10)}
     assert not stale, f"stale weather for {stale}"
     assert {r for r, _ in rows} == set(REGIONS)
 

@@ -79,12 +79,13 @@ TOOL_SCHEMAS = [
         "description": (
             "Run a single read-only SQL query (DuckDB syntax) against the NEM "
             "warehouse and get a small text table back. Tables: "
-            "prices(region, settlement_ts, demand_mw, rrp) - 5-minute data; "
+            "prices(region, settlement_ts, nem_date, demand_mw, rrp) - 5-minute data, where "
+            "settlement_ts is the END of the interval, so filter days with nem_date; "
             "daily(region, date, avg_rrp, max_rrp, min_rrp, median_rrp, avg_demand, "
             "max_demand, spike_intervals, negative_intervals, n_intervals) - one row "
             "per region-day; weather(region, date, tmax, tmin); "
-            "forecasts(region, target_date, spike_probability, tmax_forecast, generated_at). "
-            "Regions: NSW1, QLD1, SA1, TAS1, VIC1. Prices are $/MWh in NEM time (AEST). "
+            "forecasts(region, target_date, spike_probability, tmax_forecast, data_through, generated_at). "
+            "Regions: NSW1, QLD1, SA1, TAS1, VIC1. Prices are AUD/MWh in NEM time (AEST). "
             "Always aggregate - never select raw 5-minute rows without a LIMIT."
         ),
         "strict": True,

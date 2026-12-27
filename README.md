@@ -1,169 +1,189 @@
-# Dispatch — AI Market Analyst for Australia's Electricity Grid
+# Dispatch: a daily brief on Australia's electricity market, checked against its own data
 
 [![Daily brief](https://github.com/milanshaji1/dispatch/actions/workflows/daily.yml/badge.svg)](https://github.com/milanshaji1/dispatch/actions/workflows/daily.yml)
+[![Tests](https://github.com/milanshaji1/dispatch/actions/workflows/tests.yml/badge.svg)](https://github.com/milanshaji1/dispatch/actions/workflows/tests.yml)
 
-A production-shaped ML + LLM system on live market data. Dispatch ingests
-5-minute price and demand data from Australia's National Electricity Market
-(NEM), forecasts next-day **price-spike risk** per region with a backtested
-gradient-boosting model, and every morning an **LLM analyst agent writes a
-market brief in which every numeric claim is programmatically re-verified
-against the source database before publication**.
+Every day, Dispatch pulls 5-minute price and demand data for Australia's
+National Electricity Market (NEM), forecasts which regions risk a price spike
+that day, and has an LLM write a market brief. **The brief is published only if
+every figure in it can be reproduced by re-running a query against the source
+data.**
 
-> Spot prices in the NEM swing from ~$50/MWh to the market cap (>$17,000/MWh)
-> within a single 5-minute interval. Retailers, large industrial users, and
-> battery operators pay analysts to watch this and write morning briefs.
-> Dispatch automates the watch *and* the brief, and adds the evaluation and
-> verification layer that makes an LLM system trustworthy enough to put in
-> front of a client.
+[Read the latest brief](reports/briefs/latest.md) · [All briefs](reports/briefs)
 
-## Architecture
+> The median NEM spot price is about $76/MWh, but it can hit the market cap within
+> minutes: Tasmania reached $23,200 on 13 July 2026. Retailers, large energy
+> users and battery operators pay analysts to watch for this and write morning
+> briefs.
+
+## How it works
 
 ```
-AEMO price/demand (5-min CSVs) ──┐
-Open-Meteo weather ──────────────┼─► Idempotent ingestion ─► DuckDB + Parquet
-                                 │        │                   (~1M+ rows)
-                                 │        ├─► Spike-risk model (LightGBM)
-                                 │        │     rolling-origin backtest vs
-                                 │        │     climatology + persistence
-                                 │        │
-                                 │        └─► LLM analyst (Claude, tool-use)
-                                 │              │  every figure cited as {{value|SQL}}
-                                 │              ▼
-                                 │          VERIFIER re-executes every citation
-                                 │          → mismatch = brief BLOCKED
-                                 │              │
-GitHub Actions (daily cron) ─────┴──────────────┴─► reports/briefs/YYYY-MM-DD.md
-Streamlit dashboard ─► prices, spike-risk, latest brief, eval scores
+AEMO price + demand (5-min) ──┐
+Open-Meteo temperatures ──────┴─► Parquet + DuckDB (1.3M rows)
+                                    │
+                                    ├─► Spike-risk model (LightGBM), retrained daily
+                                    │     forecast logged before the day, scored after it
+                                    │
+                                    └─► LLM analyst (Claude with SQL tools)
+                                          │  writes every figure as {{value|SQL}}
+                                          ▼
+                                        GATE re-runs every query
+                                          ├─ pass ─► brief, plus the queries behind it
+                                          └─ fail ─► two repairs, then a data-only edition
 ```
 
-## Engineering
+GitHub Actions runs the whole chain once a day and commits the result.
 
-1. **Honest evaluation.** The spike model is evaluated with a rolling-origin
-   backtest (train strictly on the past, score the next month, roll forward)
-   against two baselines any analyst would demand: climatological spike
-   frequency and 7-day persistence. Metrics that match how the tool is used:
-   recall at a fixed 20% alert budget, PR-AUC, calibration.
-2. **Hallucination-blocking verification.** The LLM writes every figure as a
-   `{{value|SQL}}` citation. Before publication, every query is re-executed
-   and compared to the claimed value. One failed citation blocks the brief
-   (one repair round is allowed).
-3. **An LLM eval harness.** A 30-question golden set with ground-truth
-   answers computed directly from the warehouse, scored deterministically,
-   with per-question cost and latency, so swapping models
-   (`DISPATCH_MODEL`) gives a directly comparable accuracy/cost tradeoff.
-4. **Data-quality gates as tests.** Interval completeness, market price
-   bounds, timezone sanity (the NEM runs on AEST with no DST), freshness:
-   all pytest, all run in CI before anything downstream.
-5. **It runs itself.** A GitHub Actions cron ingests, forecasts, writes,
-   verifies, and commits a fresh brief every morning.
+## The gate
+
+The model never writes a bare number. It writes
+`{{58.06|SELECT round(avg(rrp), 2) FROM prices WHERE ...}}`, and a draft is
+blocked if:
+
+- a query reads no data, or doesn't return the claimed value at the precision it
+  was written
+- a figure has no query behind it
+- a weekday doesn't match its date
+- a section is missing, or the text was cut off
+
+Problems go back to the model twice. If a draft still fails, or the API is down,
+a data-only edition built from fixed queries goes out instead and the run is
+marked as failed so I hear about it. The model's SQL runs on a read-only
+connection with file and network access switched off.
+
+The gate can't tell whether a query asks the *right* question. That is why each
+brief's queries are saved beside it, in `reports/evidence/`.
 
 ## Results
 
-<!-- RESULTS:START — filled by measured runs -->
-**Data**: 1,054,080 five-minute price/demand observations (25 months × 5
-regions) + daily weather, all data-quality gates green (44 tests: data
-quality, leakage and verification).
+### Spike model
 
-**Spike model — rolling-origin backtest** (6 held-out months, Feb–Jul 2026,
-765 region-days, 59 spike days):
+Both tests replay the current model over days it had not seen. Recall is the
+share of real spike days caught when alerting on 1 region-day in 5.
 
-| Metric | Dispatch (LightGBM) | Climatology | 7-day persistence |
+| | Dispatch | Climatology | 7-day persistence |
 |---|---|---|---|
-| Recall @ 20% alert budget | **71.2%** | 57.6% | 57.6% |
-| PR-AUC | **0.349** | 0.174 | 0.189 |
-| ROC-AUC | **0.857** | 0.746 | 0.757 |
-| Brier score (↓) | **0.062** | 0.107 | 0.072 |
+| **Backtest**, 1 Feb to 3 Jul 2026 (59 spike days) | | | |
+| PR-AUC | **0.364** | 0.174 | 0.189 |
+| Recall | **69.5%** | 58.4% | 55.7% |
+| Brier score (lower is better) | **0.061** | 0.107 | 0.072 |
+| **Forward test**, 4 Jul to 24 Dec 2026, refit daily (105 spike days) | | | |
+| PR-AUC | **0.336** | 0.130 | 0.231 |
+| Recall | **48.6%** | 31.4% | 45.6% |
+| Brier score (lower is better) | **0.098** | 0.121 | 0.105 |
 
-Alerting on just 1 day in 5, the model catches 71% of real spike days:
-+13.6 pp over both baselines, with double their PR-AUC.
+The model ranks risky days better than both baselines in both periods: the 95%
+intervals on its PR-AUC gain exclude zero. On recall, its lead over persistence
+in the forward test is within noise.
 
-**LLM analyst — measured on live runs** (claude-sonnet-5). Brief figures are
-medians over the 121 published briefs from 4 July to 1 November 2026, taken
-from `reports/run_log.jsonl`:
+Recall fell as the spikes moved. South Australia had 38 of the 59 spike days
+before launch. Since then, Tasmania and Victoria have gone from 9 to 51, and the
+model had seen few examples there. `make backtest` and `make forward` reproduce
+both tests, intervals included.
 
-| Metric | Result |
+**What was actually issued.** The first version's live forecasts carried a bug
+(below) and understated the risk: from 26 September, the oldest still in the
+workflow logs, they averaged 6% while 17% of region-days spiked. They ranked days
+better than persistence (PR-AUC 0.37 against 0.28), though over 83 days that gap
+is within noise. They are kept in
+[`forecasts_first_version.csv`](reports/forecasts_first_version.csv). Every
+forecast is now committed on the morning it covers and scored once the day is over.
+
+### LLM analyst
+
+From `reports/run_log.jsonl`, over the 159 briefs published from 3 July to
+24 December 2026 with Claude Sonnet 5:
+
+| | |
 |---|---|
-| Golden-set accuracy (30 questions, deterministic scoring) | **100% (30/30)** |
-| Cost per eval question | $0.008 |
-| Cost per daily brief | **$0.11** median ($0.05–$0.25) |
-| Citations per brief, all re-verified against the DB | 23 median (16–30) |
-| Failed citations across all 121 briefs | 0 |
-| Brief generation latency | 48s median |
+| Figures checked against the database | 3,753 (median 24 per brief) |
+| Cost per brief | $0.077 median ($0.036 to $0.167) |
+| Time per brief | 49 seconds median |
+| Golden set of 30 questions with SQL-computed answers | 30/30, at $0.005 a question |
 
-Tests prove the hallucination gate: a seeded fabricated figure is detected
-and blocks publication (`tests/test_verify.py`).
+## What six months of running it taught me
 
-A fun by-product of the data-quality gates: they flagged *negative* demand in
-South Australia (−311 MW). Investigation showed it's real: SA rooftop solar
-now pushes grid demand below zero on sunny days. The gate now encodes that
-instead of the wrong assumption.
-<!-- RESULTS:END -->
+**"Yesterday" was five minutes long.** AEMO stamps each interval with its *end*,
+so 00:00 belongs to the day before. Grouping by the raw timestamp left a
+one-reading "today" at the end of the table, and the live model took it for
+yesterday. One morning it was told South Australia's previous peak was $33 when
+it was $129. The backtest looked fine, because it only scored whole days.
+Training and serving now share one loader, and a test holds every day to its 288
+intervals.
+
+**A gate only checks what it looks at.** The first version checked cited figures
+and nothing else. Uncited numbers got through, 52 of the 59 weekday names up to
+25 December were wrong, and one brief was cut off mid-sentence. Each of those is
+now a check with a test.
+
+**Schedules slip.** Runs set for 7am started up to a day late, and 64 of the first
+158 briefs had no forecast for their own day. Dates now follow market time instead
+of the server's clock, and three off-peak slots stop once the day's brief is out.
+
+**Plan for the services being down.** Ten days in November have no brief. On nine
+of them the model could not be called, and on the tenth a weather request timed
+out. The data still goes out now, and losing one weather source no longer stops
+the run.
 
 ## Quick start
 
 ```bash
-make setup                       # venv + deps
-make ingest                      # ~25 months x 5 regions of 5-min AEMO data + weather
-make test                        # data-quality gates, no-leakage tests, verifier tests
-make backtest                    # rolling-origin evaluation of the spike model
-make train                       # train on full history + forecast tomorrow
-ANTHROPIC_API_KEY=... make brief # generate + verify today's brief
-ANTHROPIC_API_KEY=... make evals # run the 30-question golden set
-make dashboard                   # Streamlit app
+make setup        # virtualenv with pinned versions
+make test lint    # no data or API key needed
+make ingest       # 5-minute prices since July 2024, plus weather
+make backtest     # reproduces the first table (a few minutes)
+make forward      # reproduces the second
+make train        # retrain and log today's forecast
+make dashboard    # Streamlit: runs from reports/, no ingest needed
+ANTHROPIC_API_KEY=... make brief   # write and check today's brief
+ANTHROPIC_API_KEY=... make evals   # run the 30-question golden set
 ```
+
+157 tests: 146 run on every push against a small synthetic warehouse, and 11 check
+the live data each day before anything downstream uses it.
 
 ## Data sources
 
 | Source | What | Access |
 |---|---|---|
-| [AEMO price & demand](https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data) | 5-min spot price + demand per region | Public CSVs, no key |
-| [Open-Meteo](https://open-meteo.com/) | Daily temperatures per capital city | Free API, no key |
+| [AEMO price and demand](https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data) | 5-minute spot price and demand per region | Public CSVs, no key |
+| [Open-Meteo](https://open-meteo.com/) | Daily temperatures for each capital city | Free API, no key |
 
-Completed months are cached in `data/raw/` and never re-downloaded; only the
-current month is refreshed; the pipeline is idempotent and cheap to re-run.
-During this build, Open-Meteo had a partial outage: the pipeline degrades
-gracefully (recent days get missing temperatures, which LightGBM handles
-natively) rather than failing.
+Closed months are cached once they hold their final interval, so a normal day
+downloads 5 files. If one weather source is down, the run carries on with the
+other, since LightGBM handles missing temperatures.
 
-## Design decisions & limitations
+## Design decisions and limits
 
-- **Day-ahead granularity, not 5-minute resolution.** The model predicts
-  *which days* carry spike risk rather than which interval, which is the
-  decision a human analyst actually supports (hedge/alert today or not).
-- **Training uses day-of actual temperature as a stand-in for the day-ahead
-  forecast** (standard practice; live serving feeds the real forecast). This
-  slightly flatters backtest numbers on heat-driven spikes; a next step is
-  archiving true day-ahead forecasts and retraining once enough accumulate.
-- **The verifier checks figures, not narrative.** A brief could cite correct
-  numbers and still mis-narrate causality; the golden-set evals and the
-  structural prompt reduce but don't eliminate this. Case in point from the
-  first live run: AEMO's current-month file trailed the market, so
-  "yesterday" had one 5-minute interval ingested — every cited figure
-  verified, yet the narrative described a full day from a single observation.
-  Fix: the generator now anchors the brief to the most recent *complete*
-  trading day (`n_intervals >= 285`), determined from the data rather than
-  the clock.
-- **What I'd do next:** probabilistic price *level* forecasts (pinball loss),
-  generator outage data (AEMO MMS) as features, per-region models, and a
-  proper LLM-judge for narrative quality tracked over time.
-- **The verification pattern is portable.** The same verify-before-publish
-  discipline is reused in
-  [gesture-canvas](https://github.com/milanshaji1/gesture-canvas), a
-  real-time TouchDesigner graphics project where an LLM "scene director"'s
-  JSON output is schema-validated before it touches the live render. Swap
-  "SQL re-execution against a warehouse" for "schema validation"; same gate.
+- **Which days, not which minutes.** The model predicts which days carry spike
+  risk, because that is the decision an analyst supports: hedge or alert today,
+  or not.
+- **Temperatures flatter the tests a little.** Training and testing use the
+  day's observed temperature, while the live system only has a forecast. Each
+  forecast temperature is now logged, so the gap can be measured.
+- **The gate checks facts, not reasoning.** A brief can cite correct prices and
+  still blame the wrong cause for them.
+- **Some odd data is real.** The quality gates flagged *negative* demand in South
+  Australia (-311 MW). It was rooftop solar pushing grid demand below zero, so
+  the gate now allows for it.
+- **The pattern travels.** [gesture-canvas](https://github.com/milanshaji1/gesture-canvas)
+  uses the same idea on live graphics: an LLM proposes a scene, and a schema
+  check decides whether it reaches the render.
+- **Next:** wind and generator-outage data as features, since the new spikes are
+  outside South Australia, and separate calibration per region.
 
 ## Repo map
 
 ```
-src/dispatch/ingest/    AEMO + weather downloaders (idempotent, retrying)
-src/dispatch/models/    features (no-leakage), backtest harness, training
-src/dispatch/analyst/   LLM agent, SQL tools (read-only guard), verifier, evals
-tests/                   data-quality gates, leakage tests, verifier tests
-dashboard/               Streamlit app
-.github/workflows/       daily cron: ingest → forecast → brief → verify → commit
+src/dispatch/ingest/    AEMO and weather downloads
+src/dispatch/models/    features, backtest, training, live scorecard
+src/dispatch/analyst/   LLM agent, SQL tools, the gate, golden-set evals
+tests/                  gate, serving, leakage, ingest and data-quality tests
+dashboard/              Streamlit app
+reports/                briefs, evidence, forecast logs, run log, test results
+.github/workflows/      daily run, and tests on every push
 ```
 
 ---
-*Built by [Milan Shaji](https://linkedin.com/in/milan-shaji). QUT Data
-Science / Business (Entrepreneurship & Innovation).*
+*Built by [Milan Shaji](https://milanshaji.com) · [LinkedIn](https://linkedin.com/in/milan-shaji)*

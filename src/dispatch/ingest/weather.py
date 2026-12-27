@@ -2,112 +2,76 @@
 from __future__ import annotations
 
 import logging
-import time
 from datetime import date, timedelta
 
 import pandas as pd
 import requests
 
-from dispatch.config import PARQUET_DIR, REGIONS
+from dispatch.config import PARQUET_DIR, REGIONS, START_MONTH, nem_today
+from dispatch.ingest.http import get_with_retry
 
 log = logging.getLogger(__name__)
 
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
-DAILY_VARS = "temperature_2m_max,temperature_2m_min"
 
 
-def _get_with_retry(
-    url: str, params: dict, attempts: int = 4, timeout: int = 90
-) -> requests.Response:
-    """Open-Meteo's free tier is occasionally slow; retry with backoff."""
-    for i in range(attempts):
-        try:
-            resp = requests.get(url, params=params, timeout=timeout)
-            resp.raise_for_status()
-            return resp
-        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as e:
-            if i == attempts - 1:
-                raise
-            wait = 5 * (2**i)
-            log.warning("Weather request failed (%s), retrying in %ss", e, wait)
-            time.sleep(wait)
-    raise RuntimeError("unreachable")
-
-
-def _daily_frame(payload: dict, region: str) -> pd.DataFrame:
-    d = payload["daily"]
-    return pd.DataFrame(
-        {
-            "region": region,
-            "date": pd.to_datetime(d["time"]).date,
-            "tmax": d["temperature_2m_max"],
-            "tmin": d["temperature_2m_min"],
-        }
-    )
-
-
-def fetch_history(region: str, start: date, end: date) -> pd.DataFrame:
-    meta = REGIONS[region]
-    resp = _get_with_retry(
-        ARCHIVE_URL,
+def fetch(url: str, **days: str | int) -> pd.DataFrame:
+    """Daily highs and lows for every region's capital, in one request."""
+    resp = get_with_retry(
+        url,
         params={
-            "latitude": meta["lat"],
-            "longitude": meta["lon"],
-            "start_date": start.isoformat(),
-            "end_date": end.isoformat(),
-            "daily": DAILY_VARS,
+            "latitude": ",".join(str(place["lat"]) for place in REGIONS.values()),
+            "longitude": ",".join(str(place["lon"]) for place in REGIONS.values()),
+            "daily": "temperature_2m_max,temperature_2m_min",
             "timezone": "Australia/Brisbane",  # AEST, matches NEM time
+            **days,
         },
     )
-    return _daily_frame(resp.json(), region)
-
-
-def fetch_forecast(region: str, days: int = 3) -> pd.DataFrame:
-    meta = REGIONS[region]
-    resp = _get_with_retry(
-        FORECAST_URL,
-        attempts=2,  # callers degrade gracefully; don't stall the pipeline
-        timeout=20,
-        params={
-            "latitude": meta["lat"],
-            "longitude": meta["lon"],
-            "daily": DAILY_VARS,
-            "forecast_days": days,
-            "past_days": 7,  # cover the archive API's publication lag
-            "timezone": "Australia/Brisbane",
-        },
+    resp.raise_for_status()
+    return pd.concat(
+        [
+            pd.DataFrame(
+                {
+                    "region": region,
+                    "date": pd.to_datetime(place["daily"]["time"]),
+                    "tmax": place["daily"]["temperature_2m_max"],
+                    "tmin": place["daily"]["temperature_2m_min"],
+                }
+            )
+            for region, place in zip(REGIONS, resp.json(), strict=True)
+        ]
     )
-    return _daily_frame(resp.json(), region)
 
 
-def ingest_weather(months_back: int = 24, today: date | None = None) -> pd.DataFrame:
-    """History up to ~5 days ago (archive lag) stitched with the live forecast.
+def ingest_weather(since: str = START_MONTH, today: date | None = None) -> pd.DataFrame:
+    """The archive up to six days ago, joined to the live forecast.
 
-    The forecast rows cover the archive's lag window plus the next few days,
-    which is also what the spike model needs at prediction time.
+    The archive runs about five days behind, so the forecast also supplies the
+    past week, plus the days ahead that the spike model needs.
     """
-    today = today or date.today()
-    start = (today - timedelta(days=31 * months_back)).replace(day=1)
+    today = today or nem_today()
+    first, last = pd.Period(since, "M").start_time.date(), today - timedelta(days=6)
+    sources = {
+        ARCHIVE_URL: {"start_date": first.isoformat(), "end_date": last.isoformat()},
+        FORECAST_URL: {"past_days": 7, "forecast_days": 3},
+    }
     frames = []
-    for region in REGIONS:
-        hist = fetch_history(region, start, today - timedelta(days=6))
+    for url, days in sources.items():
         try:
-            # Forecast rows cover the archive's ~5-day lag plus the next days.
-            fcst = fetch_forecast(region, days=3)
+            frames.append(fetch(url, **days))
         except requests.RequestException as e:
-            # Forecast API outage must not block the pipeline: recent days
-            # will have missing temps, which the model handles natively.
-            log.warning("Forecast unavailable for %s (%s); using history only", region, e)
-            fcst = hist.iloc[0:0]
-        frames.append(pd.concat([hist, fcst], ignore_index=True))
+            # The model copes with missing temperatures, so one source being
+            # down costs some accuracy, not the day's brief.
+            log.warning("No temperatures from %s (%s)", url, e)
+    if not frames:
+        raise RuntimeError("Both weather sources are down")
     weather = (
         pd.concat(frames, ignore_index=True)
         .drop_duplicates(subset=["region", "date"], keep="last")
-        .sort_values(["region", "date"])
+        .sort_values(["region", "date"], ignore_index=True)
         .dropna(subset=["tmax", "tmin"])
     )
-    weather["date"] = pd.to_datetime(weather["date"])
     out = PARQUET_DIR / "weather.parquet"
     out.parent.mkdir(parents=True, exist_ok=True)
     weather.to_parquet(out, index=False)

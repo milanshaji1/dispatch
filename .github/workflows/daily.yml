@@ -1,50 +1,94 @@
 name: Daily brief
 
-# Runs every morning before the Australian business day: ingest -> quality
-# gates -> forecast -> generate + verify brief -> commit.
+# One brief per NEM day: ingest -> quality gates -> forecast -> write and check
+# the brief -> commit. AEMO refreshes its files just after midnight AEST, and
+# GitHub can start a scheduled run hours late, so there are three chances a day.
+# Once a day has its full brief, later runs stop after the first job.
 on:
   schedule:
-    # 21:00 UTC = 07:00 AEST - before the Australian business day.
-    - cron: "0 21 * * *"
+    - cron: "17 15 * * *" # 01:17 AEST
+    - cron: "17 18 * * *" # 04:17 AEST
+    - cron: "17 21 * * *" # 07:17 AEST
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
-jobs:
-  daily:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+concurrency:
+  group: daily-brief
 
-      - uses: actions/setup-python@v5
+env:
+  TZ: Etc/GMT-10 # NEM time, for `date`
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      day: ${{ steps.today.outputs.day }}
+      done: ${{ steps.today.outputs.done }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }} # a late run must see what earlier runs pushed
+      - id: today
+        run: |
+          day=$(date +%F)
+          brief="reports/briefs/$day.md"
+          done=false
+          if [ -f "$brief" ] && ! grep -q "Data-only edition" "$brief"; then done=true; fi
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "done=$done" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: check
+    if: needs.check.outputs.done == 'false' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: constraints.txt
 
-      - name: Install
-        run: |
-          python -m venv .venv
-          .venv/bin/pip install -q -e ".[dev]"
+      # Closed months never change, so a normal day downloads 5 files, not 125.
+      - id: month
+        run: echo "key=aemo-$(date +%Y%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: data/raw
+          key: ${{ steps.month.outputs.key }}
+          restore-keys: aemo-
 
-      - name: Ingest latest market data
-        run: .venv/bin/python -m dispatch.ingest.run --months 24
+      - run: make setup
+      - run: make ingest
+      - run: make gates
+      - run: make train
+      - run: make score
 
-      - name: Data-quality gates
-        run: .venv/bin/python -m pytest tests/test_data_quality.py -q
-
-      - name: Train + forecast tomorrow
-        run: .venv/bin/python -m dispatch.models.train
-
-      - name: Generate and verify brief
+      - name: Write and check the brief
+        id: brief
+        continue-on-error: true # commit what there is, then fail below
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: .venv/bin/python -m dispatch.analyst.brief
+        run: make brief
 
-      - name: Commit brief
+      - name: Commit
         run: |
           git config user.name "dispatch-bot"
           git config user.email "actions@github.com"
-          git add reports/briefs reports/run_log.jsonl
-          git diff --cached --quiet || git commit -m "Daily brief $(date -u +%F)"
+          git add reports
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Daily brief ${{ needs.check.outputs.day }}"
+          git pull --rebase
           git push
+
+      - name: Flag a day without a full brief
+        if: steps.brief.outcome == 'failure'
+        run: |
+          echo "::error::No full brief today. The brief step's log says why."
+          exit 1
