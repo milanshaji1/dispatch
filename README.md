@@ -117,11 +117,13 @@ and nothing else. Uncited numbers got through, 52 of 59 weekday names were wrong
 and one brief was cut off mid-sentence. Each of those is now a check with a test.
 
 **Schedules slip.** Runs set for 7am started up to a day late, and 64 of the first
-158 briefs had no forecast for their own day. Dates now follow market time instead of the server's
-clock, and three off-peak slots stop once the day's brief is out.
+158 briefs had no forecast for their own day. Dates now follow market time instead
+of the server's clock, and three off-peak slots stop once the day's brief is out.
 
-**Plan for the API being down.** Ten days in November have no brief because the
-model could not be called. The data still goes out now.
+**Plan for the services being down.** Ten days in November have no brief. On nine
+of them the model could not be called, and on the tenth a weather request timed
+out. The data still goes out now, and losing one weather source no longer stops
+the run.
 
 ## Quick start
 
