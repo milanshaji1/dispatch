@@ -113,8 +113,9 @@ Training and serving now share one loader, and a test holds every day to its 288
 intervals.
 
 **A gate only checks what it looks at.** The first version checked cited figures
-and nothing else. Uncited numbers got through, 52 of 59 weekday names were wrong,
-and one brief was cut off mid-sentence. Each of those is now a check with a test.
+and nothing else. Uncited numbers got through, 52 of the 59 weekday names up to
+25 December were wrong, and one brief was cut off mid-sentence. Each of those is
+now a check with a test.
 
 **Schedules slip.** Runs set for 7am started up to a day late, and 64 of the first
 158 briefs had no forecast for their own day. Dates now follow market time instead
