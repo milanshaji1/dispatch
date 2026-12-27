@@ -3,7 +3,7 @@
 [![Daily brief](https://github.com/milanshaji1/dispatch/actions/workflows/daily.yml/badge.svg)](https://github.com/milanshaji1/dispatch/actions/workflows/daily.yml)
 [![Tests](https://github.com/milanshaji1/dispatch/actions/workflows/tests.yml/badge.svg)](https://github.com/milanshaji1/dispatch/actions/workflows/tests.yml)
 
-Every morning, Dispatch pulls 5-minute price and demand data for Australia's
+Every day, Dispatch pulls 5-minute price and demand data for Australia's
 National Electricity Market (NEM), forecasts which regions risk a price spike
 that day, and has an LLM write a market brief. **The brief is published only if
 every figure in it can be reproduced by re-running a query against the source
@@ -33,7 +33,7 @@ Open-Meteo temperatures ──────┴─► Parquet + DuckDB (1.3M rows)
                                           └─ fail ─► two repairs, then a data-only edition
 ```
 
-GitHub Actions runs the whole chain each morning and commits the result.
+GitHub Actions runs the whole chain once a day and commits the result.
 
 ## The gate
 
@@ -140,7 +140,7 @@ ANTHROPIC_API_KEY=... make evals   # run the 30-question golden set
 ```
 
 157 tests: 146 run on every push against a small synthetic warehouse, and 11 check
-the live data each morning before anything downstream uses it.
+the live data each day before anything downstream uses it.
 
 ## Data sources
 
