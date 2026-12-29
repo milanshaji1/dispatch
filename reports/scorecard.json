@@ -1,9 +1,9 @@
 {
   "live": {
-    "n_region_days": 0,
+    "n_region_days": 5,
     "n_spike_days": 0,
-    "window": null,
-    "mean_forecast": null,
+    "window": "2026-12-28 .. 2026-12-28",
+    "mean_forecast": 0.257602,
     "model": null,
     "persistence_7d": null
   },
