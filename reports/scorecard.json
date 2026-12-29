@@ -1,11 +1,21 @@
 {
   "live": {
-    "n_region_days": 5,
-    "n_spike_days": 0,
-    "window": "2026-12-28 .. 2026-12-28",
-    "mean_forecast": 0.257602,
-    "model": null,
-    "persistence_7d": null
+    "n_region_days": 10,
+    "n_spike_days": 4,
+    "window": "2026-12-28 .. 2026-12-29",
+    "mean_forecast": 0.271758,
+    "model": {
+      "pr_auc": 0.6083333333333333,
+      "roc_auc": 0.7500000000000001,
+      "brier": 0.2580710781,
+      "recall_at_20pct": 0.25
+    },
+    "persistence_7d": {
+      "pr_auc": 0.475,
+      "roc_auc": 0.4375,
+      "brier": 0.3448979591836735,
+      "recall_at_20pct": 0.0
+    }
   },
   "first_version": {
     "n_region_days": 420,
