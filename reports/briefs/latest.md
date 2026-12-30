@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2026-12-30
+# NEM Daily Brief - 2026-12-31
 
 ## Yesterday at a glance
-Tuesday was a hot day across the southern states, with VIC1 reaching 41.0°C and QLD1 at 31.8°C, but price outcomes diverged sharply by region. QLD1 carried the highest average price at 137.83 AUD/MWh on firm demand (average 7580.34 MW), while SA1 averaged just 19.67 AUD/MWh and VIC1 only 35.38 AUD/MWh, both dragged down by extended negative-price periods. NSW1 was comparatively calm, averaging 99.73 AUD/MWh with no spikes or negative intervals. Demand peaked in NSW1 at 11977.68 MW, the highest of any region.
+Wednesday was a mild, mixed day across the NEM. Queensland ran the highest average price at 121.53 AUD/MWh on the back of hot weather (34.3°C max), while the southern states were far softer: VIC1 averaged just 19.94 AUD/MWh and TAS1 23.05 AUD/MWh, consistent with cooler conditions (VIC1 tmax 18.8°C, TAS1 18.3°C). Demand peaked highest in QLD1 at 10546.51 MW and NSW1 at 9803.92 MW, both driven by warm afternoons (NSW1 tmax 35.3°C). No region recorded a genuine price spike over $300/MWh.
 
 ## Notable events
-VIC1 was the most volatile region: price swung from a spike of 599.0 AUD/MWh at 01:10 to a deep negative trough of -520.89 AUD/MWh at 14:45, with 53 negative intervals across the day — consistent with strong rooftop/solar output around midday pushing prices below zero, followed by an evening demand-driven spike. SA1 saw an extreme morning spike to 638.55 AUD/MWh at 08:30, but otherwise spent much of the day in negative territory (156 negative intervals, the most of any region), bottoming at -101.02 AUD/MWh in the evening. TAS1 also spiked, reaching 415.91 AUD/MWh at 09:30, with 4 spike intervals and 41 negative intervals over the day. QLD1 recorded a brief evening spike to 302.05 AUD/MWh at 19:55. NSW1 was the only region to avoid both spikes and negative prices entirely.
+No 5-minute interval exceeded the $300/MWh spike threshold anywhere, though SA1 came close, peaking at 295.0 AUD/MWh at 07:20 during the morning ramp, and QLD1 reached 284.97 AUD/MWh at 17:35 in the early-evening peak. The bigger story was negative pricing in the south: SA1 spent 129 intervals negative (roughly 44.79% of the day, from 06:30 through 18:20), bottoming at -17.52 AUD/MWh. VIC1 and TAS1 saw similarly deep troughs, down to -44.23 AUD/MWh and -42.61 AUD/MWh respectively, with the lowest VIC1 print at 17:35 and TAS1's at 14:30 — classic midday solar/low-demand oversupply in the south. NSW1 only dipped negative for a single interval, to -30.37 AUD/MWh at 17:15.
 
 ## Today's spike outlook
-The model flags QLD1 as the key watch area today, with a spike probability of 0.437 against a forecast top temperature of 33.9°C — consistent with yesterday's evening spike repeating under continued heat-driven demand. TAS1 carries a moderate probability of 0.152 despite a mild forecast top of 18.7°C, likely reflecting yesterday's volatility carrying through. SA1 and NSW1 sit at similar, low levels of 0.073 and 0.071 respectively, with NSW1's forecast heat of 34.9°C not translating into elevated spike risk. VIC1 is forecast calmest at 0.015, with temperatures easing sharply from yesterday's 41.0°C to a forecast 19.4°C.
+The model flags SA1 as today's main watchpoint, with a spike probability of 24.02% against a forecast tmax of 18.6°C — a reminder that SA1 risk is often about thin margins and wind variability rather than heat. QLD1 sits at 10.1% with another hot day expected (32.6°C). The remaining regions are low-risk: TAS1 3.12%, VIC1 3.01%, and NSW1 just 0.26%, with NSW1 temperatures easing to 22.2°C after yesterday's heat.
 
 ## Bottom line
-QLD1 is today's main spike risk on sustained heat and demand, while VIC1 and SA1 should cool off from yesterday's extreme volatility as temperatures ease; NSW1 and TAS1 look comparatively settled.
+Yesterday was spike-free but notably volatile at the extremes, with deep negative prices across the southern states and SA1/QLD1 brushing the $300 threshold; today the model sees SA1 as the only region with meaningful spike risk, while the rest of the NEM looks calm.
 
 
 ---
-*33 figures verified against source data ([queries](../evidence/2026-12-30.json)). Generated for $0.0564 in 34.67s.*
+*32 figures verified against source data ([queries](../evidence/2026-12-31.json)). Generated for $0.1316 in 71.43s.*
