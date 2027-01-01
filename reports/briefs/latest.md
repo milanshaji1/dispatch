@@ -1,17 +1,17 @@
-# NEM Daily Brief - 2027-01-01
+# NEM Daily Brief - 2027-01-02
 
 ## Yesterday at a glance
-Thursday was mild and largely unremarkable across the mainland. NSW1 and QLD1 averaged 89.31 AUD/MWh and 84.54 AUD/MWh respectively, with demand steady around 7364.77 MW and 7374.97 MW. QLD1 warmed to a top of 33.9°C, the hottest region in the NEM. The southern states were softer: VIC1 averaged just 44.49 AUD/MWh and SA1 only 14.49 AUD/MWh, reflecting mild weather and ample renewable output.
+Friday 2027-01-01 was a soft, low-volatility day across the NEM, with solar and mild demand pushing prices down in several regions. Average prices ranged from -3.51 AUD/MWh in SA1 (the only region to average negative for the day) up to 41.53 AUD/MWh in QLD1. Demand was highest in QLD1, averaging 6373.96 MW with a peak of 8268.43 MW, consistent with a hot day there (tmax 33.2°C). No region saw a price spike above $300/MWh.
 
 ## Notable events
-SA1 saw heavy negative pricing, with 127 of 288 intervals below zero and a low of -346.38 AUD/MWh at 15:55, typical of a sunny, low-demand midday. VIC1 and TAS1 also traded negative for parts of the day (71 and 63 intervals respectively), with VIC1 bottoming at -60.0 AUD/MWh around 17:25. TAS1 bucked the trend with a brief price spike to 320.06 AUD/MWh at 09:05, the only interval in the NEM to clear the $300/MWh threshold - likely a brief morning ramp or interconnector constraint given the otherwise soft Tasmanian demand.
+The standout feature of the day was widespread negative pricing, driven by mild temperatures elsewhere (NSW1 tmax 21.3°C, VIC1 20.5°C) combined with strong rooftop/grid-scale solar output. SA1 spent 49.0% of the day in negative territory, bottoming out at -344.79 AUD/MWh at 14:00, the classic midday solar-glut pattern. VIC1 and TAS1 also saw heavy negative pricing, at 47.9% and 44.4% of intervals respectively. SA1 did see a brief morning firming, touching 98.7 AUD/MWh at 03:10, but this fell well short of the spike threshold. No region recorded any 5-minute interval above $300/MWh.
 
 ## Today's spike outlook
-The model sees low spike risk across the board for Friday. TAS1 is highest at 0.052 probability, consistent with yesterday's volatility and a forecast top of 23.0°C. SA1 follows at 0.027, QLD1 at 0.02 despite a forecast 32.4°C top, and VIC1 and NSW1 are negligible at 0.01 and 0.002. None of the forecast maximum temperatures are extreme enough to drive strong demand-side stress.
+The model sees a quiet day ahead for Saturday 2027-01-02. SA1 carries the highest (still low) spike probability at 5.1%, with a forecast top of 24.0°C. Other regions are lower still: TAS1 1.4%, QLD1 0.5% (despite a forecast tmax of 28.5°C), VIC1 0.3%, and NSW1 lowest at 0.1%. Forecast temperatures are mild-to-warm across the board (NSW1 23.3°C, VIC1 23.6°C, TAS1 23.4°C), none of which point to significant demand-driven stress.
 
 ## Bottom line
-A quiet, low-risk day is expected: mild temperatures and low spike probabilities across all five regions, with TAS1 the only region worth a second glance after yesterday's isolated spike.
+Saturday should be another low-risk day: spike probabilities are minimal everywhere, and the main thing to watch is a repeat of Friday's negative-price midday window, especially in SA1, VIC1 and TAS1, as solar output outpaces weekend demand.
 
 
 ---
-*23 figures verified against source data ([queries](../evidence/2027-01-01.json)). Generated for $0.0390 in 25.89s.*
+*24 figures verified against source data ([queries](../evidence/2027-01-02.json)). Generated for $0.0410 in 28.24s.*
